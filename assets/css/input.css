@@ -414,6 +414,11 @@
   .entry-authors strong {
     color: theme('colors.accent');
   }
+  .entry-summary strong,
+  .entry-desc strong {
+    color: theme('colors.accent');
+    font-weight: 700;
+  }
   .entry-summary {
     @apply text-black mt-0.5 leading-snug;
   }
