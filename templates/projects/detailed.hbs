@@ -1,7 +1,7 @@
 <div class="entry-row">
   {{#if image}}
   <div class="entry-thumb">
-    <img src="{{lqip image}}" data-src="{{image}}" alt="{{title}}" width="700" height="438" loading="lazy" decoding="async" class="lazy-img" />
+    <img src="{{lqip image}}" data-src="{{image}}" alt="{{title}}" width="700" height="438" loading="lazy" decoding="async" class="lazy-img clickable-thumb" data-video="{{videoUrl}}" data-full="{{image}}" />
   </div>
   {{else}}
   <div class="entry-thumb entry-thumb--placeholder">

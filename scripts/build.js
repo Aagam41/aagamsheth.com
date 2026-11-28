@@ -179,6 +179,22 @@ function prepEntry(entry) {
   if (entry.items && Array.isArray(entry.items)) {
     prepped.itemsJoined = entry.items.join(", ");
   }
+  // Resolve a video URL from the entry's links (if any) for the mini player.
+  if (Array.isArray(entry.links)) {
+    const videoLink = entry.links.find((l) => {
+      const url = String(l.url || "");
+      return /youtube|youtu\.be|vimeo|\.mp4(\?|$)/i.test(url);
+    });
+    if (videoLink) {
+      const url = String(videoLink.url);
+      let embed = url;
+      const yt = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+      if (yt) embed = "https://www.youtube.com/embed/" + yt[1] + "?autoplay=1";
+      const vm = url.match(/vimeo\.com\/(\d+)/);
+      if (vm) embed = "https://player.vimeo.com/video/" + vm[1] + "?autoplay=1";
+      prepped.videoUrl = embed;
+    }
+  }
   return prepped;
 }
 

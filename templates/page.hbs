@@ -36,6 +36,12 @@
 
   <div class="nav-overlay" id="nav-overlay" aria-hidden="true"></div>
 
+  <div class="media-overlay" id="media-overlay" aria-hidden="true">
+    <div class="media-overlay-content" id="media-overlay-content">
+      <button class="media-overlay-close" id="media-overlay-close" aria-label="Close">&times;</button>
+    </div>
+  </div>
+
   <div class="page">
 
     <header class="hero">
@@ -176,6 +182,66 @@
           spy.observe(section);
         });
       }
+      // Media overlay (image lightbox / mini video player)
+      var mediaOverlay = document.getElementById("media-overlay");
+      var mediaContent = document.getElementById("media-overlay-content");
+      var mediaClose = document.getElementById("media-overlay-close");
+      function closeMedia() {
+        if (!mediaOverlay) return;
+        mediaOverlay.classList.remove("open");
+        mediaOverlay.setAttribute("aria-hidden", "true");
+        // stop any video
+        var v = mediaContent.querySelector("video, iframe");
+        if (v) {
+          if (v.tagName === "VIDEO") v.pause();
+          v.remove();
+        }
+      }
+      function openMedia(src, videoUrl) {
+        if (!mediaOverlay || !mediaContent) return;
+        // remove previous media (keep close button)
+        Array.prototype.slice.call(mediaContent.querySelectorAll("img, video, iframe")).forEach(function (n) { n.remove(); });
+        var el;
+        if (videoUrl) {
+          if (/\.mp4(\?|$)/i.test(videoUrl)) {
+            el = document.createElement("video");
+            el.src = videoUrl;
+            el.controls = true;
+            el.autoplay = true;
+          } else {
+            el = document.createElement("iframe");
+            el.src = videoUrl;
+            el.setAttribute("allow", "autoplay; fullscreen");
+            el.setAttribute("allowfullscreen", "");
+            el.style.border = "0";
+            el.style.width = "90vw";
+            el.style.height = "50.625vw"; // 16:9
+            if (parseFloat(el.style.height) > 85) el.style.height = "85vh";
+          }
+        } else {
+          el = document.createElement("img");
+          el.src = src;
+          el.alt = "";
+        }
+        mediaContent.appendChild(el);
+        mediaOverlay.classList.add("open");
+        mediaOverlay.setAttribute("aria-hidden", "false");
+      }
+      document.querySelectorAll(".clickable-thumb").forEach(function (img) {
+        img.addEventListener("click", function () {
+          openMedia(img.getAttribute("data-full") || img.getAttribute("data-src"), img.getAttribute("data-video"));
+        });
+      });
+      if (mediaClose) mediaClose.addEventListener("click", closeMedia);
+      if (mediaOverlay) {
+        mediaOverlay.addEventListener("click", function (e) {
+          if (e.target === mediaOverlay) closeMedia();
+        });
+      }
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && mediaOverlay && mediaOverlay.classList.contains("open")) closeMedia();
+      });
+
       document.querySelectorAll(".js-email").forEach(function (el) {
         var addr = el.getAttribute("data-user") + "@" + el.getAttribute("data-domain");
         el.setAttribute("href", "mailto:" + addr);

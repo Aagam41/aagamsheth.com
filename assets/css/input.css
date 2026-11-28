@@ -396,6 +396,73 @@
   .entry-thumb img {
     @apply w-full aspect-[16/10] object-cover rounded-lg;
   }
+  .entry-thumb img.clickable-thumb {
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+  }
+  .entry-thumb img.clickable-thumb:hover {
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+    transform: scale(1.02);
+  }
+  /* Media overlay (lightbox / mini player) */
+  .media-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    padding: 2rem;
+  }
+  .media-overlay.open {
+    display: flex;
+  }
+  .media-overlay-content {
+    position: relative;
+    max-width: 90vw;
+    max-height: 85vh;
+  }
+  .media-overlay-content img,
+  .media-overlay-content video,
+  .media-overlay-content iframe {
+    max-width: 90vw;
+    max-height: 85vh;
+    border-radius: 0.5rem;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  }
+  .media-overlay-close {
+    position: absolute;
+    top: -2.5rem;
+    right: 0;
+    color: #fff;
+    font-size: 1.5rem;
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 0.25rem 0.5rem;
+  }
+  @media (min-width: 1100px) and (hover: hover) {
+    .entry-thumb {
+      position: relative;
+      z-index: 1;
+      overflow: visible;
+    }
+    .entry-thumb:hover {
+      z-index: 50;
+    }
+    .entry-thumb img {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .entry-thumb:hover img {
+      transform: scale(2.2);
+      object-fit: contain;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+    }
+  }
   .entry-thumb--placeholder {
     @apply w-full aspect-[16/10] rounded-lg flex items-center justify-center text-center px-3 bg-neutral-100;
   }

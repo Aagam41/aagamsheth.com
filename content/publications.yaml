@@ -92,7 +92,7 @@
     - "W. Ouyang"
     - "F. Jug"
     - "J. Deschamps"
-  description: "Report on three open calls and three public image-restoration challenges run by the AI4Life consortium between 2023 and 2025: 22 supported projects from 151 applications, and 225 challenge participants. Includes an analysis of winning approaches — among them our Restormer3D, which placed 1st in both tracks of the calcium-imaging denoising challenge — and the core lesson that data, annotations, and shared infrastructure, not models, are the rate-limiting step."
+  description: "Participated in the AI4Life open calls and public image-restoration challenges (2023-2025). Our **Restormer3D** model placed 1st in both tracks of the calcium-imaging denoising challenge."
   venue: "Preprint, 2026"
   links:
     - label: "bioRxiv"
