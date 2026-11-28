@@ -42,6 +42,9 @@
   context: "SahajPranali — Collector Office, Buldhana (Government of Maharashtra)"
   logo: "assets/img/logo-tirth-infotech.png"
   description: "Built SahajPranali for the Collector Office in Buldhana, digitising land-revenue records — 7/12 extracts, mutation entries, land-acquisition files, and registers — behind search by district, taluka, village, and case number. Designed the secure dual-login model: OTP verification for citizens alongside role-based access for officials, plus watermarking and audit logging on every document view and download. Paid online downloads cut office visits and physical record handling, speeding up citizen services while preserving the legacy archive."
+  links:
+    - label: "website"
+      url: "https://sahajpranali.safevaults.in/"
   template: "default"
 
 - date: "2022-05-01"
@@ -62,6 +65,9 @@
   context: "Objection Raising System — State Recruitment Boards"
   logo: "assets/img/logo-tirth-infotech.png"
   description: "Recruitment exams attract objections by the thousand, and this platform is where candidates file them and boards resolve them. I developed the Django + MS SQL Server system deployed on AWS behind Apache Httpd and mod_wsgi, then made it fast: profiling showed a cryptographic hash burning CPU on every request, so a custom XOR integrity check replaced it — roughly 70% CPU saved across all eight cores and headroom for about 5,000 requests per minute on a single instance. Hot queries moved to Transact-SQL stored procedures, Django was hardened for thread safety under Apache MPM Prefork (10 processes x 100 threads), and I still maintain the system today."
+  links:
+    - label: "website"
+      url: "https://gpsc.safevaults.in/login/"
   template: "default"
 
 - date: "2021-12-01"
@@ -72,6 +78,9 @@
   context: "Stock Management System — GSHSEB"
   logo: "assets/img/logo-tirth-infotech.png"
   description: "Custom stock management and tracking for GSHSEB covering purchase orders, sales orders, and internal and external transport movements across warehouses. Designed the ACID-compliant schema that kept accounting modules consistent, built more than ten reports shaped around how each office actually works, and gave administrators spreadsheet bulk-upload plus user management so operations never queued on developers. Django + PostgreSQL on AWS LightSail behind Apache."
+  links:
+    - label: "website"
+      url: "https://gseb.safevaults.in/"
   template: "default"
 
 - date: "2018-06-01"

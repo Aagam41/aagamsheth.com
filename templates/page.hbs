@@ -238,7 +238,7 @@
       }
       document.querySelectorAll(".clickable-thumb").forEach(function (img) {
         img.addEventListener("click", function () {
-          openMedia(img.getAttribute("data-full") || img.getAttribute("data-src"), img.getAttribute("data-video"));
+          openMedia(img.getAttribute("data-full") || img.getAttribute("data-src"), null);
         });
       });
       // Video pills open the mini player in-page instead of navigating away
