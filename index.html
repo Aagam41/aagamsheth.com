@@ -171,11 +171,14 @@
         if (videoUrl) {
           if (/\.mp4(\?|$)/i.test(videoUrl)) {
             el = document.createElement("video");
-            el.src = videoUrl;
             el.type = "video/mp4";
             el.controls = true;
             el.autoplay = true;
+            el.muted = true;
             el.setAttribute("playsinline", "");
+            el.setAttribute("preload", "auto");
+            // set src after append so the browser loads it
+            el.dataset.src = videoUrl;
           } else {
             el = document.createElement("iframe");
             el.src = videoUrl;
@@ -194,11 +197,25 @@
         mediaContent.appendChild(el);
         mediaOverlay.classList.add("open");
         mediaOverlay.setAttribute("aria-hidden", "false");
+        // Trigger load after the element is visible in the DOM
+        if (el.dataset && el.dataset.src) {
+          el.src = el.dataset.src;
+        }
       }
       document.querySelectorAll(".clickable-thumb").forEach(function (img) {
         img.addEventListener("click", function () {
           openMedia(img.getAttribute("data-full") || img.getAttribute("data-src"), img.getAttribute("data-video"));
         });
+      });
+      // Video pills open the mini player in-page instead of navigating away
+      document.querySelectorAll(".entry-link").forEach(function (link) {
+        var href = link.getAttribute("href") || "";
+        if (/\.mp4(\?|$)/i.test(href) || /youtube|youtu\.be|vimeo/i.test(href)) {
+          link.addEventListener("click", function (e) {
+            e.preventDefault();
+            openMedia(null, href);
+          });
+        }
       });
       if (mediaClose) mediaClose.addEventListener("click", closeMedia);
       if (mediaOverlay) {
