@@ -396,6 +396,9 @@
   .entry-thumb img {
     @apply w-full aspect-[16/10] object-cover rounded-lg;
   }
+  #publications .entry-thumb img {
+    aspect-ratio: 1 / 1;
+  }
   .entry-thumb img.clickable-thumb {
     cursor: pointer;
     transition: transform 0.2s ease;

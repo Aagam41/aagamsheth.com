@@ -13,28 +13,34 @@
 #                 or "detailed" (thumbnail + description)
 # =============================================================================
 
+- title: "CloudShift — A Cluster-Imbalance-Aware Scheduler for VM Live Migration"
+  description: "Adaptive live VM migration scheduler for multi-node OpenStack clusters. Uses Prometheus monitoring and Placement-based resource analysis. Automates intelligent workload migration across compute nodes. Includes a cluster imbalance-aware live migration scheduler. HA multi-node Ansible testbed with 8-node Kolla-Ansible deployment. Features live migration scheduling, billing dashboards, and GlusterFS storage."
+  org: "Ahmedabad University · CSE 606 (Cloud and Large Scale Computing)"
+  dates: "Aug–Nov 2026"
+  links:
+    - label: "code"
+      url: "https://github.com/Aagam41/CloudShift"
+    - label: "report"
+      url: "https://raw.githubusercontent.com/Aagam41/CloudShift/main/latex/CSE606_Group03_Report.pdf"
+
+- title: "Habbitly — Personal Productivity Analyzer with Propositional Logic"
+  description: "Habit-tracking and productivity-analysis app. Evaluates daily activities against user-defined logical rules. Uses propositional logic and truth tables. Generates truth tables for each rule. Evaluates daily logs against those rules. Visualizes consistency of each activity and rule satisfaction. Full-stack Next.js plus Django REST app. Includes a Python logic engine for normalization, tokenization, and rule evaluation. Exposes decomposition, abstraction, and algorithm design as first-class concepts in the UI."
+  org: "Ahmedabad University · CSE 601 (Computational Thinking)"
+  dates: "Aug–Dec 2025"
+  link: "https://github.com/Aagam41/CT_2025_Habbitly"
+
 - title: "React Headless Token Auth"
-  description: "Open-source contribution to a headless React authentication library. Token expiration was breaking sessions silently — I fixed the expiry handling with setTimeout and an expiration context, then improved the developer experience with new hooks, contexts, and Axios request interceptors that attach and refresh tokens automatically. All work went upstream through reviewed pull requests alongside general code reviews and maintenance."
-  link: "https://github.com/aagam41"
+  description: "Open-source contribution to a headless React authentication library. Token expiration was breaking sessions silently. Fixed the expiry handling with setTimeout and an expiration context. Improved the developer experience with new hooks, contexts, and Axios request interceptors. All work went upstream through reviewed pull requests."
 
 - title: "Django Dynamic Models"
-  description: "Contribution to django-dynamic-models, a library that creates Django models at runtime instead of in source code — useful for metadata-driven systems like our archival platform. I resolved long-standing stability bugs around dynamic model registration, closed five issues, landed three accepted pull requests, and rewrote the contributor documentation."
-  link: "https://github.com/aagam41"
+  description: "Contribution to django-dynamic-models. This library creates Django models at runtime instead of in source code. Useful for metadata-driven systems like our archival platform. Resolved long-standing stability bugs around dynamic model registration. Closed five issues. Landed three accepted pull requests. Rewrote the contributor documentation."
 
 - title: "Django DB File Storage"
-  description: "Fork-and-patch of django-db-file-storage, which stores uploaded files in the database rather than on the filesystem. I migrated the codebase to Django 4.x and fixed NameException crashes caused by Windows path-separator logic — a patch submitted upstream and publicly credited by the Berlin Institute of Health."
+  description: "Fork-and-patch of django-db-file-storage. Stores uploaded files in the database rather than on the filesystem. Migrated the codebase to Django 4.x. Fixed NameException crashes caused by Windows path-separator logic. Patch submitted upstream and publicly credited by the Berlin Institute of Health."
   link: "https://github.com/Aagam41/db_file_storage"
 
 - title: "SPAPAS — Student Prediction and Performance Analysis System"
-  description: "A Django-based system using linear and logistic regression to predict student performance and visualize insights through dashboards for data-driven academic evaluation."
+  description: "A Django-based system using linear and logistic regression to predict student performance. Visualizes insights through dashboards for data-driven academic evaluation. Built during internship at Government Polytechnic Ahmedabad. Covers purchase orders, sales orders, and transport movements. Includes spreadsheet bulk-upload and user management for administrators."
   org: "Government Polytechnic Ahmedabad"
   dates: "Jan–Mar 2021"
   link: "https://github.com/Aagam41/MySchoolPriv"
-
-- title: "Habbitly — Personal Productivity Analyzer"
-  description: "Habit-tracking and productivity-analysis app that evaluates daily activities against user-defined logical rules expressed as propositional logic and truth tables. Full-stack Next.js + Django REST app with a Python logic engine for normalization, tokenization, and rule evaluation."
-  link: "https://github.com/Aagam41/CT_2025_Habbitly"
-
-- title: "CloudShift — Adaptive Live VM Migration Scheduler"
-  description: "Adaptive live VM migration scheduler for multi-node OpenStack, using Prometheus monitoring and Placement-based resource analysis to automate intelligent workload migration across compute nodes."
-  link: "https://github.com/Aagam41/CloudShift"
