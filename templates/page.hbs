@@ -206,8 +206,10 @@
           if (/\.mp4(\?|$)/i.test(videoUrl)) {
             el = document.createElement("video");
             el.src = videoUrl;
+            el.type = "video/mp4";
             el.controls = true;
             el.autoplay = true;
+            el.setAttribute("playsinline", "");
           } else {
             el = document.createElement("iframe");
             el.src = videoUrl;

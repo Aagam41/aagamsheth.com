@@ -398,11 +398,9 @@
   }
   .entry-thumb img.clickable-thumb {
     cursor: pointer;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
-    transition: box-shadow 0.2s ease, transform 0.2s ease;
+    transition: transform 0.2s ease;
   }
   .entry-thumb img.clickable-thumb:hover {
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
     transform: scale(1.02);
   }
   /* Media overlay (lightbox / mini player) */
@@ -413,9 +411,9 @@
     display: none;
     align-items: center;
     justify-content: center;
-    background: rgba(0, 0, 0, 0.75);
-    backdrop-filter: blur(4px);
-    -webkit-backdrop-filter: blur(4px);
+    background: rgba(0, 0, 0, 0.15);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
     padding: 2rem;
   }
   .media-overlay.open {
@@ -432,7 +430,6 @@
     max-width: 90vw;
     max-height: 85vh;
     border-radius: 0.5rem;
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
   }
   .media-overlay-close {
     position: absolute;
@@ -455,12 +452,11 @@
       z-index: 50;
     }
     .entry-thumb img {
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      transition: transform 0.3s ease;
     }
     .entry-thumb:hover img {
       transform: scale(2.2);
-      object-fit: contain;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+      object-fit: cover;
     }
   }
   .entry-thumb--placeholder {

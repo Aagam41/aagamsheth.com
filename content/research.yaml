@@ -19,7 +19,7 @@
 # =============================================================================
 
 - title: "Improving Online Trackers via Classical ML Feature Evolution"
-  description: "Re-identification is where UAV multi-object tracking usually falls apart, so this project models how SIFT features evolve along each track and trains Random Forest classifiers to decide when a new detection belongs to an existing identity. Plugged into a BoT-SORT-style association pipeline with Hungarian data assignment and Kalman filtering, the classical stack produced steadier identity consistency and higher precision and MOTA than the baseline trackers we measured against."
+  description: "Improves existing online multi-object trackers by measuring feature evolution of objects over time using classical machine-learning models, evaluated on UAV (VisDrone) videos. Instead of relying solely on appearance/ReID deep networks, we extract hand-crafted classical features from tracklets and train Random Forest and gradient-boosted classifiers to decide when a new detection belongs to an existing identity, reducing ID switches. Plugged into a BoT-SORT-style association pipeline with Hungarian assignment and Kalman filtering, the classical stack produced steadier identity consistency and higher MOTA and IDF1 than the baseline trackers we measured against."
   org: "Ahmedabad University"
   dates: "Jan–Apr 2026"
   links:
@@ -29,14 +29,14 @@
   template: "detailed"
 
 - title: "Small Object Detection & Tracking for UAV Videos"
-  description: "Small objects shed pixels fast at altitude, so this pipeline pairs YOLOv11 with SAHI tiling to keep detections alive, then re-identifies targets across frames using Siamese networks trained with contrastive loss. Hyperparameters were tuned with Optuna's Bayesian optimisation over a focal-loss objective, and identities are maintained through Kalman-filtered tracking. On our UAV benchmarks the system cut false positives by 21.5% while improving overall tracking performance."
+  description: "Small-object detection and multi-object tracking in UAV (VisDrone) footage, comparing a progression of pipelines: YOLOv8n+BotSort baseline (misses small objects), YOLO11+BotSort (better detection, still struggles), YOLO11+SAHI+BotSort (SAHI tiling improves small-object detection but tracking becomes unstable), and YOLO11+SAHI+BotSort+Siamese ReID (best tracking stability with fewer ID switches). Hyperparameters were tuned with Optuna's Bayesian optimisation over a focal-loss objective, with Siamese networks trained via contrastive loss for re-identification."
   org: "Ahmedabad University"
   dates: "Jan–Apr 2026"
   links:
     - label: "GitHub"
       url: "https://github.com/Aagam41/CV_2026_7_TheConvolutioners"
     - label: "Video"
-      url: "https://github.com/aagam41"
+      url: "assets/videos/cv-tracking-demo.mp4"
   image: "assets/img/project-placeholder-2.jpg"
   template: "detailed"
 

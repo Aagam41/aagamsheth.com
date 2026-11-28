@@ -76,6 +76,9 @@ Handlebars.registerPartial(
 Handlebars.registerHelper("webp", function (p) {
   return String(p || "").replace(/\\.[^.]+$/, ".webp");
 });
+Handlebars.registerHelper("fullRes", function (p) {
+  return String(p || "").replace(/(\.[^.]+)$/, "-full$1");
+});
 Handlebars.registerHelper("lqip", function (p) {
   return generateLqip(String(p || ""));
 });
