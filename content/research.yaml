@@ -23,8 +23,10 @@
   org: "Ahmedabad University"
   dates: "Jan–Apr 2026"
   links:
-    - label: "GitHub"
+    - label: "code"
       url: "https://github.com/Aagam41/ML_2026_5_Epochalypse"
+    - label: "video"
+      url: "assets/videos/ml-tracking-demo.mp4"
   image: "assets/img/project-placeholder-1.jpg"
   template: "detailed"
 
@@ -33,22 +35,21 @@
   org: "Ahmedabad University"
   dates: "Jan–Apr 2026"
   links:
-    - label: "GitHub"
+    - label: "code"
       url: "https://github.com/Aagam41/CV_2026_7_TheConvolutioners"
-    - label: "Video"
+    - label: "video"
       url: "assets/videos/cv-tracking-demo.mp4"
   image: "assets/img/project-placeholder-2.jpg"
   template: "detailed"
 
-- title: "Unsupervised Denoising for Fluorescence Microscopy"
-  description: "Restormer3D is my 3D adaptation of Restormer — a U-Net built from multi-Dconv head transposed attention blocks — designed for fluorescence microscopy and calcium-imaging denoising without ground-truth data. In the AI4Life Grand Challenge the model topped every leaderboard, finishing 1st in both tracks. The work fed into the AI4Life consortium paper and is open-sourced on GitHub."
+- title: "SCAT3D: Spatio-Temporal Self-Supervised Denoising for 3D Calcium Imaging in Two-Photon Microscopy"
+  description: "SCAT3D is a self-supervised spatio-temporal denoising model for 3D calcium imaging in two-photon microscopy. It learns from noisy data alone without any ground-truth. The architecture is a U-Net built from multi-Dconv head transposed attention blocks. It handles calcium transients with structured spatial and temporal noise. Designed for real-world microscopy where clean reference images are unavailable."
   org: "Ahmedabad University"
   dates: "Jan–Apr 2026"
   links:
-    - label: "GitHub"
-      url: "https://github.com/Aagam41/Restormer3D"
-    - label: "Paper"
-      url: "https://github.com/aagam41"
+    - label: "code"
+      url: "https://github.com/Aagam41/SCAT3D"
+  image: "assets/img/project-restormer3d.jpg"
   template: "detailed"
 
 - title: "Early Sepsis Detection from Electronic Health Records"
@@ -56,9 +57,9 @@
   org: "Ahmedabad University"
   dates: "Jan–Mar 2026"
   links:
-    - label: "GitHub"
-      url: "https://github.com/aagam41"
-    - label: "Paper"
+    - label: "code"
+      url: "https://github.com/Aagam41/DSL_2026_EarlySepsisDetection"
+    - label: "paper"
       url: "https://github.com/aagam41"
   template: "detailed"
 
@@ -67,9 +68,9 @@
   org: "Ahmedabad University"
   dates: "Aug–Nov 2025"
   links:
-    - label: "GitHub"
+    - label: "code"
       url: "https://github.com/aagam41"
-    - label: "Paper"
+    - label: "paper"
       url: "https://github.com/aagam41"
   template: "detailed"
 
@@ -78,8 +79,9 @@
   org: "Ahmedabad University"
   dates: "Oct–Nov 2025"
   links:
-    - label: "GitHub"
+    - label: "code"
+      url: "https://github.com/Aagam41/AI_2025_RoverPathFinding"
+    - label: "video"
       url: "https://github.com/aagam41"
-    - label: "Video"
-      url: "https://github.com/aagam41"
+  image: "assets/img/project-rover-explore.jpg"
   template: "detailed"

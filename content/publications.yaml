@@ -97,7 +97,7 @@
   links:
     - label: "bioRxiv"
       url: "https://www.biorxiv.org/content/10.64898/2026.07.21.739486v2"
-    - label: "GitHub"
+    - label: "code"
       url: "https://github.com/Aagam41/DL_2026_FMIDenoising"
     - label: "challenge"
       url: "https://ai4life-cidc25.grand-challenge.org/"
