@@ -67,33 +67,6 @@
 \end{itemize}
 
 %-----------EXPERIENCE-----------
-\section{Experience}
-\begin{itemize}[leftmargin=0.15in, label={}]
-{{#each experience}}
-  \item
-    \textbf{ {{tex role}} } \hfill {{tex dates_label}}
-    \par \textit{\small {{tex org}} }{{#if org_url}} \href{ {{org_url}} }{\textcolor{blue}{[website]}}{{/if}}
-    {{#if context}}\par \textit{\small {{tex context}} }{{/if}}
-    {{#if description}}
-      \par \small {{texBold description}}
-    {{/if}}
-    {{#if links}}
-      \par \small {{#each links}}\href{ {{url}} }{\textcolor{blue}{[{{tex label}}]}} \quad {{/each}}
-    {{/if}}
-    \vspace{4pt}
-{{/each}}
-\end{itemize}
-
-%-----------TECHNICAL SKILLS-----------
-\section{Technical Skills}
-\begin{itemize}[leftmargin=0.15in, label={}]
-  \item \small
-{{#each skills}}
-    \textbf{ {{tex category}} }{: {{{itemsTex}}} } \\
-{{/each}}
-\end{itemize}
-
-%-----------PUBLICATIONS-----------
 \section{Publications}
 \begin{itemize}[leftmargin=0.15in, label={}]
 {{#each publications}}
@@ -147,6 +120,33 @@
 \end{itemize}
 
 %-----------CERTIFICATIONS-----------
+\section{Experience}
+\begin{itemize}[leftmargin=0.15in, label={}]
+{{#each experience}}
+  \item
+    \textbf{ {{tex role}} } \hfill {{tex dates_label}}
+    \par \textit{\small {{tex org}} }{{#if org_url}} \href{ {{org_url}} }{\textcolor{blue}{[website]}}{{/if}}
+    {{#if context}}\par \textit{\small {{tex context}} }{{/if}}
+    {{#if description}}
+      \par \small {{texBold description}}
+    {{/if}}
+    {{#if links}}
+      \par \small {{#each links}}\href{ {{url}} }{\textcolor{blue}{[{{tex label}}]}} \quad {{/each}}
+    {{/if}}
+    \vspace{4pt}
+{{/each}}
+\end{itemize}
+
+%-----------TECHNICAL SKILLS-----------
+\section{Technical Skills}
+\begin{itemize}[leftmargin=0.15in, label={}]
+  \item \small
+{{#each skills}}
+    \textbf{ {{tex category}} }{: {{{itemsTex}}} } \\
+{{/each}}
+\end{itemize}
+
+%-----------PUBLICATIONS-----------
 \section{Certifications}
 \begin{itemize}[leftmargin=0.15in, label={}]
 {{#each certificates}}
