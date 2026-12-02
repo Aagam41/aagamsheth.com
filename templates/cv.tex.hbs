@@ -1,0 +1,216 @@
+%-------------------------
+% Resume in LaTeX — auto-generated from site content
+% Based on Jake's Resume (MIT License)
+%------------------------
+
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\usepackage{fontawesome5}
+\input{glyphtounicode}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-.5in}
+\addtolength{\textheight}{1.0in}
+
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+\titleformat{\section}{
+  \vspace{-4pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+\pdfgentounicode=1
+
+\newcommand{\resumeItem}[1]{
+  \item\small{ #1 \vspace{-2pt} }
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & #2 \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+% Link symbol helper
+\newcommand{\linksym}{\faLink~}
+
+\begin{document}
+
+%----------HEADING----------
+\begin{center}
+    \textbf{\Huge \scshape {{tex header.name}} } \\ \vspace{1pt}
+    \small
+    {{{emailLinkTex}}} $|$
+    \href{https://github.com/aagam41}{\underline{github.com/aagam41}} $|$
+    \href{https://www.linkedin.com/in/aagamsheth}{\underline{linkedin.com/in/aagamsheth}} $|$
+    \href{https://leetcode.com/u/Aagam41/}{\underline{leetcode.com/u/Aagam41}} $|$
+    \href{https://www.kaggle.com/aagamsheth}{\underline{kaggle.com/aagamsheth}}
+\end{center}
+
+%-----------EDUCATION-----------
+\section{Education}
+  \resumeSubHeadingListStart
+{{#each education}}
+    \resumeSubheading
+      {{tex institution}}{{#if org}} ({{tex org}}){{/if}}
+      {{tex dates}}
+      {{tex degree}}{{#if detail}} --- \textit{\small  {{tex detail}} }{{/if}}
+      {}
+{{/each}}
+  \resumeSubHeadingListEnd
+
+%-----------EXPERIENCE-----------
+\section{Experience}
+  \resumeSubHeadingListStart
+{{#each experience}}
+    \resumeSubheading
+      {{tex role}}
+      {{tex dates_label}}
+      {{tex org}}{{#if org_url}} {{orgLink org_url}}{{/if}}
+      {{tex context}}
+    {{#if description}}
+      \resumeItemListStart
+        \resumeItem{ {{tex description}} }
+      \resumeItemListEnd
+    {{/if}}
+    {{#if links}}
+      \resumeItemListStart
+        {{#each links}}
+        \resumeItem{ {{linkChip url label}} }
+        {{/each}}
+      \resumeItemListEnd
+    {{/if}}
+{{/each}}
+  \resumeSubHeadingListEnd
+
+%-----------TECHNICAL SKILLS-----------
+\section{Technical Skills}
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+{{#each skills}}
+     \textbf{ {{tex category}} }: {{#each items}}{{tex this}}{{#unless @last}}, {{/unless}}{{/each}} \\
+{{/each}}
+    }}
+ \end{itemize}
+
+%-----------PUBLICATIONS-----------
+\section{Publications}
+{{#each publications}}
+  \resumeSubHeadingListStart
+    \resumeProjectHeading
+      {\textbf{ {{tex title}} }}{{#if venue}} --- \textit{\small  {{tex venue}} }{{/if}}
+      {{tex date}}
+    {{#if description}}
+      \resumeItemListStart
+        \resumeItem{ {{tex description}} }
+      \resumeItemListEnd
+    {{/if}}
+    {{#if links}}
+      \resumeItemListStart
+        {{#each links}}
+        \resumeItem{ {{linkChip url label}} }
+        {{/each}}
+      \resumeItemListEnd
+    {{/if}}
+  \resumeSubHeadingListEnd
+{{/each}}
+
+%-----------RESEARCH PROJECTS-----------
+\section{Research Projects}
+  \resumeSubHeadingListStart
+{{#each research}}
+    \resumeProjectHeading
+      {\textbf{ {{tex title}} }}{{#if org}} $|$ \emph{ {{tex org}} }{{/if}}
+      {{tex dates}}
+    {{#if description}}
+      \resumeItemListStart
+        \resumeItem{ {{tex description}} }
+      \resumeItemListEnd
+    {{/if}}
+    {{#if links}}
+      \resumeItemListStart
+        {{#each links}}
+        \resumeItem{ {{linkChip url label}} }
+        {{/each}}
+      \resumeItemListEnd
+    {{/if}}
+{{/each}}
+  \resumeSubHeadingListEnd
+
+%-----------ENGINEERING PROJECTS-----------
+\section{Engineering Projects}
+  \resumeSubHeadingListStart
+{{#each engineering}}
+    \resumeProjectHeading
+      {\textbf{ {{tex title}} }}{{#if org}} $|$ \emph{ {{tex org}} }{{/if}}
+      {{tex dates}}
+    {{#if description}}
+      \resumeItemListStart
+        \resumeItem{ {{tex description}} }
+      \resumeItemListEnd
+    {{/if}}
+    {{#if links}}
+      \resumeItemListStart
+        {{#each links}}
+        \resumeItem{ {{linkChip url label}} }
+        {{/each}}
+      \resumeItemListEnd
+    {{/if}}
+    {{#if link}}
+      \resumeItemListStart
+        \resumeItem{ {{linkChip link 'code'}} }
+      \resumeItemListEnd
+    {{/if}}
+{{/each}}
+  \resumeSubHeadingListEnd
+
+%-----------CERTIFICATIONS-----------
+\section{Certifications}
+  \resumeSubHeadingListStart
+{{#each certificates}}
+    \resumeProjectHeading
+      {\textbf{ {{tex title}} }}{ {{tex date}} }
+    \resumeItemListStart
+      \resumeItem{ {{tex issuer}} }
+    \resumeItemListEnd
+{{/each}}
+  \resumeSubHeadingListEnd
+
+\end{document}

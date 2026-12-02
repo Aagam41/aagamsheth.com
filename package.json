@@ -8,7 +8,8 @@
     "validate": "node scripts/validate.js",
     "css": "tailwindcss -i ./assets/css/input.css -o ./assets/css/style.css --minify",
     "test": "node scripts/smoke-test.js",
-    "dev": "npm run css && npm run build"
+    "dev": "npm run css && npm run build",
+    "generate-cv": "node scripts/generate-cv.js"
   },
   "dependencies": {
     "handlebars": "^4.7.8",

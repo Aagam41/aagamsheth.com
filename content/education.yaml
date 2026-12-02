@@ -43,10 +43,12 @@
   degree: "Gujarat Secondary Education Board · Percentile 96.5%"
   detail: "GSEB curriculum, Grades 7-10"
   logo: "assets/img/logo-ais.png"
+  cv: false
   template: "default"
 
 - dates: "Grades 1-5"
   institution: "Ahmedabad International School"
   degree: "Primary Years Programme (PYP) - International Baccalaureate (IB)"
   logo: "assets/img/logo-ais.png"
+  cv: false
   template: "default"

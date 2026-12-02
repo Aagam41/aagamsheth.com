@@ -6,7 +6,7 @@ on:
   workflow_dispatch: {}
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -30,6 +30,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Install LaTeX (for CV generation)
+        run: sudo apt-get update && sudo apt-get install -y texlive-latex-extra texlive-fonts-recommended
+
       - name: Validate content (yaml + references)
         run: npm run validate
 
@@ -38,6 +41,15 @@ jobs:
 
       - name: Build site (yaml -> index.html, inlines CSS)
         run: npm run build
+
+      - name: Generate CV PDF
+        run: npm run generate-cv
+
+      - name: Commit generated CV
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: "chore: regenerate CV PDF [skip ci]"
+          file_pattern: "assets/files/aagamsheth-cv.pdf"
 
       - name: Assemble deploy folder
         run: |
