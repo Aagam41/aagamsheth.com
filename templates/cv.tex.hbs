@@ -66,8 +66,8 @@
 {{#each this.entries}}
   \item
     \textbf{ {{tex institution}} }{{#if org}} ({{tex org}}){{/if}} \hfill \textit{\small {{tex dates}} }
-    \par \textit{\small {{tex degree}} }{{#if detail}} --- {{tex detail}}{{/if}}
-    {{#if courses}}\par \textit{\small Coursework: {{tex courses}} }{{/if}}
+    \par \hspace{0.25in}\textit{\small {{tex degree}} }{{#if detail}} --- {{tex detail}}{{/if}}
+    {{#if courses}}\par \hspace{0.25in}\textit{\small Coursework: {{tex courses}} }{{/if}}
     \vspace{-2pt}
 {{/each}}
 {{/if}}
@@ -75,7 +75,7 @@
 {{#each this.entries}}
   \item
     \textbf{ {{tex title}} } \hfill {{tex date}}
-    \par \textit{\small {{tex venue}} }
+    \par \hspace{0.25in}\textit{\small {{tex venue}} }
     {{#if description}}
       \par \hspace{0.25in}\small {{texBold description}}
     {{/if}}
@@ -86,7 +86,7 @@
 {{#each this.entries}}
   \item
     \textbf{ {{tex title}} } \hfill {{tex dates}}
-    \par \textit{\small {{tex org}} }
+    \par \hspace{0.25in}\textit{\small {{tex org}} }
     {{#if description}}
       \par \hspace{0.25in}\small {{texBold description}}
     {{/if}}
@@ -107,8 +107,8 @@
 {{#each this.entries}}
   \item
     \textbf{ {{tex role}} } \hfill {{tex dates_label}}
-    \par \textit{\small {{tex org}} }
-    {{#if context}}\par \textit{\small {{tex context}} }{{/if}}
+    \par \hspace{0.25in}\textit{\small {{tex org}} }
+    {{#if context}}\par \hspace{0.25in}\textit{\small {{tex context}} }{{/if}}
     {{#if description}}
       \par \hspace{0.25in}\small {{texBold description}}
     {{/if}}
@@ -125,7 +125,7 @@
 {{#each this.entries}}
   \item
     \textbf{ {{tex title}} } \hfill {{tex dateLabel}}
-    \par \textit{\small {{tex issuer}} }
+    \par \hspace{0.25in}\textit{\small {{tex issuer}} }
     \vspace{-2pt}
 {{/each}}
 {{/if}}
