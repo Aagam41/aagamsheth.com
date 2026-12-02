@@ -18,8 +18,6 @@
 \usepackage{fancyhdr}
 \usepackage[english]{babel}
 \usepackage{tabularx}
-\usepackage{fontawesome5}
-\input{glyphtounicode}
 
 \pagestyle{fancy}
 \fancyhf{}
@@ -44,173 +42,119 @@
 
 \pdfgentounicode=1
 
-\newcommand{\resumeItem}[1]{
-  \item\small{ #1 \vspace{-2pt} }
-}
-
-\newcommand{\resumeSubheading}[4]{
-  \vspace{-2pt}\item
-    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
-      \textbf{#1} & #2 \\
-      \textit{\small#3} & \textit{\small #4} \\
-    \end{tabular*}\vspace{-7pt}
-}
-
-\newcommand{\resumeProjectHeading}[2]{
-    \item
-    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
-      \small#1 & #2 \\
-    \end{tabular*}\vspace{-7pt}
-}
-
-\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
-\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
-\newcommand{\resumeItemListStart}{\begin{itemize}}
-\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
-
-% Link symbol helper
-\newcommand{\linksym}{\faLink~}
-
 \begin{document}
 
 %----------HEADING----------
 \begin{center}
-    \textbf{\Huge \scshape {{tex header.name}} } \\ \vspace{1pt}
-    \small
-    {{{emailLinkTex}}} $|$
-    \href{https://github.com/aagam41}{\underline{github.com/aagam41}} $|$
-    \href{https://www.linkedin.com/in/aagamsheth}{\underline{linkedin.com/in/aagamsheth}} $|$
-    \href{https://leetcode.com/u/Aagam41/}{\underline{leetcode.com/u/Aagam41}} $|$
-    \href{https://www.kaggle.com/aagamsheth}{\underline{kaggle.com/aagamsheth}}
+    \textbf{\Huge \scshape {{tex header.name}} } \\ \vspace{2pt}
+    \small {{tex header.email}} \quad $|$ \quad
+    \href{https://github.com/aagam41}{github.com/aagam41} \quad $|$ \quad
+    \href{https://www.linkedin.com/in/aagamsheth}{linkedin.com/in/aagamsheth} \quad $|$ \quad
+    \href{https://leetcode.com/u/Aagam41/}{leetcode.com/u/Aagam41} \quad $|$ \quad
+    \href{https://www.kaggle.com/aagamsheth}{kaggle.com/aagamsheth}
 \end{center}
 
 %-----------EDUCATION-----------
 \section{Education}
-  \resumeSubHeadingListStart
+\begin{itemize}[leftmargin=0.15in, label={}]
 {{#each education}}
-    \resumeSubheading
-      {{tex institution}}{{#if org}} ({{tex org}}){{/if}}
-      {{tex dates}}
-      {{tex degree}}{{#if detail}} --- {{tex detail}}{{/if}}
-      {}
+  \item
+    \textbf{ {{tex institution}} }{{#if org}} ({{tex org}}){{/if}} \hfill \textit{\small {{tex dates}} }
+    \par \textit{\small {{tex degree}} }{{#if detail}} --- {{tex detail}}{{/if}}
+    {{#if courses}}\par \textit{\small Coursework: {{tex courses}} }{{/if}}
+    \vspace{-2pt}
 {{/each}}
-  \resumeSubHeadingListEnd
+\end{itemize}
 
 %-----------EXPERIENCE-----------
 \section{Experience}
-  \resumeSubHeadingListStart
+\begin{itemize}[leftmargin=0.15in, label={}]
 {{#each experience}}
-    \resumeSubheading
-      {{tex role}}
-      {{tex dates_label}}
-      {{tex org}}{{#if org_url}} {{orgLink org_url}}{{/if}}
-      {{tex context}}
+  \item
+    \textbf{ {{tex role}} } \hfill {{tex dates_label}}
+    \par \textit{\small {{tex org}} }{{#if org_url}} \href{ {{org_url}} }{\textcolor{blue}{[website]}}{{/if}}
+    {{#if context}}\par \textit{\small {{tex context}} }{{/if}}
     {{#if description}}
-      \resumeItemListStart
-        \resumeItem{ {{tex description}} }
-      \resumeItemListEnd
+      \par \small {{texBold description}}
     {{/if}}
     {{#if links}}
-      \resumeItemListStart
-        {{#each links}}
-        \resumeItem{ {{linkChip url label}} }
-        {{/each}}
-      \resumeItemListEnd
+      \par \small {{#each links}}\href{ {{url}} }{\textcolor{blue}{[{{tex label}}]}} \quad {{/each}}
     {{/if}}
+    \vspace{4pt}
 {{/each}}
-  \resumeSubHeadingListEnd
+\end{itemize}
 
 %-----------TECHNICAL SKILLS-----------
 \section{Technical Skills}
- \begin{itemize}[leftmargin=0.15in, label={}]
-    \small{\item{
+\begin{itemize}[leftmargin=0.15in, label={}]
+  \item \small
 {{#each skills}}
-     \textbf{ {{tex category}} }: {{#each items}}{{tex this}}{{#unless @last}}, {{/unless}}{{/each}} \\
+    \textbf{ {{tex category}} }{: {{itemsTex}} } \\
 {{/each}}
-    }}
- \end{itemize}
+\end{itemize}
 
 %-----------PUBLICATIONS-----------
 \section{Publications}
+\begin{itemize}[leftmargin=0.15in, label={}]
 {{#each publications}}
-  \resumeSubHeadingListStart
-    \resumeProjectHeading
-      {\textbf{ {{tex title}} }}{{#if venue}} --- \textit{\small  {{tex venue}} }{{/if}}
-      {{tex date}}
+  \item
+    \textbf{ {{tex title}} } } \hfill {{tex date}}
+    \par \textit{\small {{tex venue}} }
     {{#if description}}
-      \resumeItemListStart
-        \resumeItem{ {{tex description}} }
-      \resumeItemListEnd
+      \par \small {{texBold description}}
     {{/if}}
     {{#if links}}
-      \resumeItemListStart
-        {{#each links}}
-        \resumeItem{ {{linkChip url label}} }
-        {{/each}}
-      \resumeItemListEnd
+      \par \small {{#each links}}\href{ {{url}} }{\textcolor{blue}{[{{tex label}}]}} \quad {{/each}}
     {{/if}}
-  \resumeSubHeadingListEnd
+    \vspace{2pt}
 {{/each}}
+\end{itemize}
 
 %-----------RESEARCH PROJECTS-----------
 \section{Research Projects}
-  \resumeSubHeadingListStart
+\begin{itemize}[leftmargin=0.15in, label={}]
 {{#each research}}
-    \resumeProjectHeading
-      {\textbf{ {{tex title}} }}{{#if org}} $|$ \emph{ {{tex org}} }{{/if}}
-      {{tex dates}}
+  \item
+    \textbf{ {{tex title}} } } \hfill {{tex dates}}
+    \par \textit{\small {{tex org}} }
     {{#if description}}
-      \resumeItemListStart
-        \resumeItem{ {{tex description}} }
-      \resumeItemListEnd
+      \par \small {{texBold description}}
     {{/if}}
     {{#if links}}
-      \resumeItemListStart
-        {{#each links}}
-        \resumeItem{ {{linkChip url label}} }
-        {{/each}}
-      \resumeItemListEnd
+      \par \small {{#each links}}\href{ {{url}} }{\textcolor{blue}{[{{tex label}}]}} \quad {{/each}}
     {{/if}}
+    \vspace{4pt}
 {{/each}}
-  \resumeSubHeadingListEnd
+\end{itemize}
 
 %-----------ENGINEERING PROJECTS-----------
 \section{Engineering Projects}
-  \resumeSubHeadingListStart
+\begin{itemize}[leftmargin=0.15in, label={}]
 {{#each engineering}}
-    \resumeProjectHeading
-      {\textbf{ {{tex title}} }}{{#if org}} $|$ \emph{ {{tex org}} }{{/if}}
-      {{tex dates}}
+  \item
+    \textbf{ {{tex title}} } }{{#if org}} \textit{\small {{tex org}} }{{/if}}{{#if dates}} \hfill {{tex dates}}{{/if}}
     {{#if description}}
-      \resumeItemListStart
-        \resumeItem{ {{tex description}} }
-      \resumeItemListEnd
+      \par \small {{texBold description}}
     {{/if}}
     {{#if links}}
-      \resumeItemListStart
-        {{#each links}}
-        \resumeItem{ {{linkChip url label}} }
-        {{/each}}
-      \resumeItemListEnd
+      \par \small {{#each links}}\href{ {{url}} }{\textcolor{blue}{[{{tex label}}]}} \quad {{/each}}
     {{/if}}
     {{#if link}}
-      \resumeItemListStart
-        \resumeItem{ {{linkChip link 'code'}} }
-      \resumeItemListEnd
+      \par \small \href{ {{link}} }{\textcolor{blue}{[code]}}
     {{/if}}
+    \vspace{4pt}
 {{/each}}
-  \resumeSubHeadingListEnd
+\end{itemize}
 
 %-----------CERTIFICATIONS-----------
 \section{Certifications}
-  \resumeSubHeadingListStart
+\begin{itemize}[leftmargin=0.15in, label={}]
 {{#each certificates}}
-    \resumeProjectHeading
-      {\textbf{ {{tex title}} }}{ {{tex date}} }
-    \resumeItemListStart
-      \resumeItem{ {{tex issuer}} }
-    \resumeItemListEnd
+  \item
+    \textbf{ {{tex title}} } } \hfill {{tex dateLabel}}
+    \par \textit{\small {{tex issuer}} }
+    \vspace{-2pt}
 {{/each}}
-  \resumeSubHeadingListEnd
+\end{itemize}
 
 \end{document}

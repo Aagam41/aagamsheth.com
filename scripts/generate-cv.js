@@ -92,7 +92,7 @@ Handlebars.registerHelper("tex", (s) => new Handlebars.SafeString(latexEscape(s)
 Handlebars.registerHelper("linkChip", function (url, label) {
   const u = latexEscape(url);
   const l = latexEscape(label);
-  return new Handlebars.SafeString(`\\href{${u}}{\\faLink~${l}}`);
+  return new Handlebars.SafeString(`\\href{${u}}{\\textcolor{blue}{[${l}]}}`);
 });
 Handlebars.registerHelper("orgLink", function (url) {
   const u = latexEscape(url);
