@@ -89,7 +89,7 @@
 \begin{itemize}[leftmargin=0.15in, label={}]
   \item \small
 {{#each skills}}
-    \textbf{ {{tex category}} }{: {{itemsTex}} } \\
+    \textbf{ {{tex category}} }{: {{{itemsTex}}} } \\
 {{/each}}
 \end{itemize}
 
@@ -98,7 +98,7 @@
 \begin{itemize}[leftmargin=0.15in, label={}]
 {{#each publications}}
   \item
-    \textbf{ {{tex title}} } } \hfill {{tex date}}
+    \textbf{ {{tex title}} } \hfill {{tex date}}
     \par \textit{\small {{tex venue}} }
     {{#if description}}
       \par \small {{texBold description}}
@@ -115,7 +115,7 @@
 \begin{itemize}[leftmargin=0.15in, label={}]
 {{#each research}}
   \item
-    \textbf{ {{tex title}} } } \hfill {{tex dates}}
+    \textbf{ {{tex title}} } \hfill {{tex dates}}
     \par \textit{\small {{tex org}} }
     {{#if description}}
       \par \small {{texBold description}}
@@ -132,7 +132,7 @@
 \begin{itemize}[leftmargin=0.15in, label={}]
 {{#each engineering}}
   \item
-    \textbf{ {{tex title}} } }{{#if org}} \textit{\small {{tex org}} }{{/if}}{{#if dates}} \hfill {{tex dates}}{{/if}}
+    \textbf{ {{tex title}} }{{#if org}} \textit{\small {{tex org}} }{{/if}}{{#if dates}} \hfill {{tex dates}}{{/if}}
     {{#if description}}
       \par \small {{texBold description}}
     {{/if}}
@@ -151,7 +151,7 @@
 \begin{itemize}[leftmargin=0.15in, label={}]
 {{#each certificates}}
   \item
-    \textbf{ {{tex title}} } } \hfill {{tex dateLabel}}
+    \textbf{ {{tex title}} } \hfill {{tex dateLabel}}
     \par \textit{\small {{tex issuer}} }
     \vspace{-2pt}
 {{/each}}
