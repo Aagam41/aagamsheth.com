@@ -54,22 +54,20 @@
     \href{https://www.kaggle.com/aagamsheth}{kaggle.com/aagamsheth}
 \end{center}
 
-%-----------EDUCATION-----------
-\section{Education}
+{{#each cvBlocks}}
+\section{ {{tex this.title}} }
 \begin{itemize}[leftmargin=0.15in, label={}]
-{{#each education}}
+{{#if (eq this.type "education")}}
+{{#each this.entries}}
   \item
     \textbf{ {{tex institution}} }{{#if org}} ({{tex org}}){{/if}} \hfill \textit{\small {{tex dates}} }
     \par \textit{\small {{tex degree}} }{{#if detail}} --- {{tex detail}}{{/if}}
     {{#if courses}}\par \textit{\small Coursework: {{tex courses}} }{{/if}}
     \vspace{-2pt}
 {{/each}}
-\end{itemize}
-
-%-----------EXPERIENCE-----------
-\section{Publications}
-\begin{itemize}[leftmargin=0.15in, label={}]
-{{#each publications}}
+{{/if}}
+{{#if (eq this.type "publications")}}
+{{#each this.entries}}
   \item
     \textbf{ {{tex title}} } \hfill {{tex date}}
     \par \textit{\small {{tex venue}} }
@@ -81,12 +79,9 @@
     {{/if}}
     \vspace{2pt}
 {{/each}}
-\end{itemize}
-
-%-----------RESEARCH PROJECTS-----------
-\section{Research Projects}
-\begin{itemize}[leftmargin=0.15in, label={}]
-{{#each research}}
+{{/if}}
+{{#if (eq this.type "research")}}
+{{#each this.entries}}
   \item
     \textbf{ {{tex title}} } \hfill {{tex dates}}
     \par \textit{\small {{tex org}} }
@@ -96,14 +91,14 @@
     {{#if links}}
       \par \small {{#each links}}\href{ {{url}} }{\textcolor{blue}{[{{tex label}}]}} \quad {{/each}}
     {{/if}}
+    {{#if link}}
+      \par \small \href{ {{link}} }{\textcolor{blue}{[code]}}
+    {{/if}}
     \vspace{4pt}
 {{/each}}
-\end{itemize}
-
-%-----------ENGINEERING PROJECTS-----------
-\section{Engineering Projects}
-\begin{itemize}[leftmargin=0.15in, label={}]
-{{#each engineering}}
+{{/if}}
+{{#if (eq this.type "engineering")}}
+{{#each this.entries}}
   \item
     \textbf{ {{tex title}} }{{#if org}} \textit{\small {{tex org}} }{{/if}}{{#if dates}} \hfill {{tex dates}}{{/if}}
     {{#if description}}
@@ -117,12 +112,9 @@
     {{/if}}
     \vspace{4pt}
 {{/each}}
-\end{itemize}
-
-%-----------CERTIFICATIONS-----------
-\section{Experience}
-\begin{itemize}[leftmargin=0.15in, label={}]
-{{#each experience}}
+{{/if}}
+{{#if (eq this.type "experience")}}
+{{#each this.entries}}
   \item
     \textbf{ {{tex role}} } \hfill {{tex dates_label}}
     \par \textit{\small {{tex org}} }{{#if org_url}} \href{ {{org_url}} }{\textcolor{blue}{[website]}}{{/if}}
@@ -135,26 +127,23 @@
     {{/if}}
     \vspace{4pt}
 {{/each}}
-\end{itemize}
-
-%-----------TECHNICAL SKILLS-----------
-\section{Technical Skills}
-\begin{itemize}[leftmargin=0.15in, label={}]
+{{/if}}
+{{#if (eq this.type "skills")}}
   \item \small
-{{#each skills}}
+{{#each this.entries}}
     \textbf{ {{tex category}} }{: {{{itemsTex}}} } \\
 {{/each}}
-\end{itemize}
-
-%-----------PUBLICATIONS-----------
-\section{Certifications}
-\begin{itemize}[leftmargin=0.15in, label={}]
-{{#each certificates}}
+{{/if}}
+{{#if (eq this.type "certifications")}}
+{{#each this.entries}}
   \item
     \textbf{ {{tex title}} } \hfill {{tex dateLabel}}
     \par \textit{\small {{tex issuer}} }
     \vspace{-2pt}
 {{/each}}
+{{/if}}
 \end{itemize}
+
+{{/each}}
 
 \end{document}
