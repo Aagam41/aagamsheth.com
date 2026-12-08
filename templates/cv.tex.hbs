@@ -12,6 +12,7 @@
 \usepackage{titlesec}
 \usepackage{marvosym}
 \usepackage[usenames,dvipsnames]{color}
+\definecolor{accent}{HTML}{1772d0}
 \usepackage{verbatim}
 \usepackage{enumitem}
 \usepackage[hidelinks]{hyperref}
@@ -106,8 +107,14 @@
     \textbf{ {{tex role}} } \hfill {{tex dates_label}}
     \par \hspace{0.25in}\textit{\small {{tex org}} }
     {{#if context}}\par \hspace{0.25in}\textit{\small {{tex context}} }{{/if}}
-    {{#if description}}
-      \par \hspace{0.25in}\small {{texBold description}}
+    {{#if descriptionIsArray}}
+      {{#each descriptionItems}}
+        \par \hspace{0.25in}\small {{{this}}}
+      {{/each}}
+    {{else}}
+      {{#if description}}
+        \par \hspace{0.25in}\small {{texBold description}}
+      {{/if}}
     {{/if}}
     \vspace{2pt}
 {{/each}}

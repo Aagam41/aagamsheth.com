@@ -52,8 +52,20 @@ function latexEscape(str) {
 
 function texBold(str) {
   if (str == null) return "";
-  const escaped = latexEscape(str);
-  return escaped.replace(/\*\*(.+?)\*\*/g, "\\textbf{$1}");
+  if (Array.isArray(str)) {
+    return str.map((s) => texBold(s)).join(" ");
+  }
+  // Handle ==highlight== before escaping (it's our custom syntax)
+  let working = String(str);
+  // Escape LaTeX first, but preserve == markers
+  const escaped = latexEscape(working);
+  // Convert ==text== to accent-colored bold
+  let out = escaped.replace(/==(.+?)==/g, "\\textcolor{accent}{\\textbf{$1}}");
+  // Convert **text** to bold
+  out = out.replace(/\*\*(.+?)\*\*/g, "\\textbf{$1}");
+  // Convert *text* to italic (single asterisks remaining)
+  out = out.replace(/\*(.+?)\*/g, "\\textit{$1}");
+  return out;
 }
 
 function formatDateLabel(dateStr) {
@@ -66,7 +78,14 @@ function formatDateLabel(dateStr) {
 function prepEntry(entry) {
   const prepped = { ...entry };
   if (entry.date) prepped.dateLabel = formatDateLabel(entry.date);
-  if (entry.description) prepped.descriptionTex = texBold(entry.description);
+  if (entry.description) {
+    if (Array.isArray(entry.description)) {
+      prepped.descriptionIsArray = true;
+      prepped.descriptionItems = entry.description.map((d) => texBold(d));
+    } else {
+      prepped.descriptionTex = texBold(entry.description);
+    }
+  }
   if (entry.authors) prepped.authorsTex = entry.authors.map((a) => texBold(a)).join(", ");
   if (entry.items && Array.isArray(entry.items)) prepped.itemsTex = entry.items.map((i) => latexEscape(i)).join(", ");
   if (entry.context) prepped.contextTex = latexEscape(entry.context);

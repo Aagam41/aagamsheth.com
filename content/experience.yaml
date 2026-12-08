@@ -10,7 +10,7 @@
 #                 under a single header
 #   context     : optional client / project line under the role title
 #   logo        : path shown next to the company header
-#   description : one or two sentences on what you did/shipped
+#   description : list of bullet points (each a string, markdown supported)
 #   template    : optional template override
 # =============================================================================
 
@@ -21,7 +21,12 @@
   org_url: "https://tirthinfotech.com"
   context: "Technology strategy & delivery leadership"
   logo: "assets/img/logo-tirth-infotech.png"
-  description: "- Own the technical direction of every Tirth Infotech engagement end to end.\n- From bid-stage architecture and estimation through security reviews, deployment sign-off, and post-launch support.\n- Choose stacks per project constraint rather than fashion.\n- Hands-on across the whole stack: I design, build, and ship the systems myself.\n- I review critical diffs personally and step into thorny performance or security problems directly."
+  description:
+    - Own the technical direction of every Tirth Infotech engagement end to end.
+    - From bid-stage architecture and estimation through security reviews, deployment sign-off, and post-launch support.
+    - Choose stacks per project constraint rather than fashion.
+    - "Hands-on across the whole stack: I design, build, and ship the systems myself."
+    - I review critical diffs personally and step into thorny performance or security problems directly.
   template: "default"
 
 - date: "2023-01-01"
@@ -31,7 +36,18 @@
   org_url: "https://tirthinfotech.com"
   context: "Archives Portal — Gujarat State Archives & Food and Drugs Control Administration"
   logo: "assets/img/logo-tirth-infotech.png"
-  description: "- Deployed the platform at the ==Gujarat State Data Centre (GSDC)== using both shared and dedicated server infrastructure.\n- Configured a **three-server DMZ architecture**, with dedicated servers for the *web application, PostgreSQL, and MongoDB*.\n- Successfully **passed two security audits** conducted by a **CERT-In empanelled company** for deployment on GSDC infrastructure.\n- Developed **RESTful APIs** using **Django** and **Django REST Framework (DRF)** to store and retrieve archival documents.\n- Integrated a **React.js frontend** for efficient and smooth interactive client elements.\n- Scripted complex **SQL queries, procedures, views, functions, and dynamic data models** for querying PostgreSQL.\n- Initialized a **Gujarati dictionary** for *full-text search capabilities* using PostgreSQL **TsVector lexemes**.\n- Site can cater to any sort of metadata and dynamically create admin pages and views.\n- Developed an API endpoint supporting **HTTP Ranged Requests (RFC 7233)** for efficient large-document downloads.\n- Optimized performance through **hash-table-based caching** of frequently accessed client and server functions.\n- Implemented a **dynamically generated, segregated search panel** supporting complex search conditions based on available metadata."
+  description:
+    - Deployed the platform at the ==Gujarat State Data Centre (GSDC)== using both shared and dedicated server infrastructure.
+    - Configured a **three-server DMZ architecture**, with dedicated servers for the *web application, PostgreSQL, and MongoDB*.
+    - Successfully **passed two security audits** conducted by a **CERT-In empanelled company** for deployment on GSDC infrastructure.
+    - Developed **RESTful APIs** using **Django** and **Django REST Framework (DRF)** to store and retrieve archival documents.
+    - Integrated a **React.js frontend** for efficient and smooth interactive client elements.
+    - Scripted complex **SQL queries, procedures, views, functions, and dynamic data models** for querying PostgreSQL.
+    - Initialized a **Gujarati dictionary** for *full-text search capabilities* using PostgreSQL **TsVector lexemes**.
+    - Site can cater to any sort of metadata and dynamically create admin pages and views.
+    - Developed an API endpoint supporting **HTTP Ranged Requests (RFC 7233)** for efficient large-document downloads.
+    - Optimized performance through **hash-table-based caching** of frequently accessed client and server functions.
+    - Implemented a **dynamically generated, segregated search panel** supporting complex search conditions based on available metadata.
   template: "default"
 
 - date: "2024-07-01"
@@ -41,7 +57,13 @@
   org_url: "https://tirthinfotech.com"
   context: "SahajPranali — Collector Office, Buldhana (Government of Maharashtra)"
   logo: "assets/img/logo-tirth-infotech.png"
-  description: "- Built **SahajPranali** for the Collector Office in Buldhana, digitising land-revenue records: 7/12 extracts, mutation entries, land-acquisition files, and registers.\n- Search by district, taluka, village, and case number.\n- Designed a secure dual-login model: **OTP verification** for citizens alongside **role-based access** for officials.\n- Added watermarking and audit logging on every document view and download.\n- Paid online downloads cut office visits and physical record handling.\n- Sped up citizen services while preserving the legacy archive."
+  description:
+    - "Built **SahajPranali** for the Collector Office in Buldhana, digitising land-revenue records: 7/12 extracts, mutation entries, land-acquisition files, and registers."
+    - Search by district, taluka, village, and case number.
+    - "Designed a secure dual-login model: **OTP verification** for citizens alongside **role-based access** for officials."
+    - Added watermarking and audit logging on every document view and download.
+    - Paid online downloads cut office visits and physical record handling.
+    - Sped up citizen services while preserving the legacy archive.
   links:
     - label: "website"
       url: "https://sahajpranali.safevaults.in/"
@@ -54,7 +76,12 @@
   org_url: "https://tirthinfotech.com"
   context: "Document Retrieval Portal — GSHSEB"
   logo: "assets/img/logo-tirth-infotech.png"
-  description: "- Shipped in weeks, not months.\n- A Karobari document retrieval portal for GSHSEB.\n- Built on a static-generation model chosen after analysing how often the client's metadata actually changed (rarely).\n- Static pages plus an AJAX search-suggestion panel beat a heavier dynamic stack on cost, speed, and reliability.\n- Deployed solo-instance on AWS LightSail with Django and PostgreSQL."
+  description:
+    - Shipped in weeks, not months.
+    - A Karobari document retrieval portal for GSHSEB.
+    - Built on a static-generation model chosen after analysing how often the client's metadata actually changed (rarely).
+    - Static pages plus an AJAX search-suggestion panel beat a heavier dynamic stack on cost, speed, and reliability.
+    - Deployed solo-instance on AWS LightSail with Django and PostgreSQL.
   template: "default"
 
 - date: "2022-03-01"
@@ -64,7 +91,15 @@
   org_url: "https://tirthinfotech.com"
   context: "Objection Raising System — State Recruitment Boards"
   logo: "assets/img/logo-tirth-infotech.png"
-  description: "- Recruitment exams attract objections by the thousand. This platform is where candidates file them and boards resolve them.\n- Developed the Django + MS SQL Server system deployed on AWS behind Apache Httpd and mod_wsgi.\n- Profiling showed a cryptographic hash burning CPU on every request.\n- Replaced it with a custom XOR integrity check. Roughly 70% CPU saved across all eight cores.\n- Headroom for about 5,000 requests per minute on a single instance.\n- Hot queries moved to Transact-SQL stored procedures.\n- Django hardened for thread safety under Apache MPM Prefork (10 processes x 100 threads).\n- Still maintain the system today."
+  description:
+    - Recruitment exams attract objections by the thousand. This platform is where candidates file them and boards resolve them.
+    - Developed the Django + MS SQL Server system deployed on AWS behind Apache Httpd and mod_wsgi.
+    - Profiling showed a cryptographic hash burning CPU on every request.
+    - Replaced it with a custom XOR integrity check. Roughly 70% CPU saved across all eight cores.
+    - Headroom for about 5,000 requests per minute on a single instance.
+    - Hot queries moved to Transact-SQL stored procedures.
+    - Django hardened for thread safety under Apache MPM Prefork (10 processes x 100 threads).
+    - Still maintain the system today.
   links:
     - label: "website"
       url: "https://gpsc.safevaults.in/login/"
@@ -77,7 +112,13 @@
   org_url: "https://tirthinfotech.com"
   context: "Stock Management System — GSHSEB"
   logo: "assets/img/logo-tirth-infotech.png"
-  description: "- Custom stock management and tracking for GSHSEB.\n- Covers purchase orders, sales orders, and internal and external transport movements across warehouses.\n- Designed an ACID-compliant schema that kept accounting modules consistent.\n- Built more than ten reports shaped around how each office actually works.\n- Gave administrators spreadsheet bulk-upload plus user management.\n- Django + PostgreSQL on AWS LightSail behind Apache."
+  description:
+    - Custom stock management and tracking for GSHSEB.
+    - Covers purchase orders, sales orders, and internal and external transport movements across warehouses.
+    - Designed an ACID-compliant schema that kept accounting modules consistent.
+    - Built more than ten reports shaped around how each office actually works.
+    - Gave administrators spreadsheet bulk-upload plus user management.
+    - Django + PostgreSQL on AWS LightSail behind Apache.
   links:
     - label: "website"
       url: "https://gseb.safevaults.in/"
@@ -89,5 +130,6 @@
   org: "Tirth Infotech"
   org_url: "https://tirthinfotech.com"
   logo: "assets/img/logo-tirth-infotech.png"
-  description: "Where it all started: five summers and part-time years maintaining VB.NET and C# WinForms applications for real clients with real deadlines. Customised over fifty Crystal Reports to match exactly what each office wanted on paper, travelled to client sites for on-premise deployments and support, and learned early the discipline of shipping software other people depend on."
+  description:
+    - "Where it all started: five summers and part-time years maintaining VB.NET and C# WinForms applications for real clients with real deadlines. Customised over fifty Crystal Reports to match exactly what each office wanted on paper, travelled to client sites for on-premise deployments and support, and learned early the discipline of shipping software other people depend on."
   template: "default"

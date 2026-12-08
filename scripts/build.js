@@ -117,6 +117,11 @@ function escapeHtml(str) {
 
 function mdToHtml(str) {
   if (!str) return "";
+  // Support array descriptions (YAML lists) — each element becomes a bullet.
+  if (Array.isArray(str)) {
+    const items = str.map((s) => `<li>${inlineMd(String(s).replace(/^[-*]\s+/, ""))}</li>`).join("");
+    return `<ul class="exp-bullets">${items}</ul>`;
+  }
   const lines = String(str).split(/\n/);
   const blocks = [];
   let listItems = [];
