@@ -21,32 +21,27 @@
       })(window,document,'script','dataLayer','GTM-592B9R27');
     }
   </script>
-  <!-- Google Analytics 4 (production only, loaded after consent) -->
+  <!-- Google Analytics 4 (production only, loaded by default) -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
-    // Consent state: only load GA4 if user accepted
-    (function() {
-      var consent = localStorage.getItem("ga_consent");
-      if (consent === "accepted" && location.hostname !== "localhost" && location.hostname !== "127.0.0.1") {
-        var s = document.createElement("script");
-        s.async = true;
-        s.src = "https://www.googletagmanager.com/gtag/js?id=G-BH5JSTZ4GZ";
-        document.head.appendChild(s);
-        gtag("js", new Date());
-        gtag("config", "G-BH5JSTZ4GZ", { anonymize_ip: true });
-      }
-    })();
+    if (location.hostname !== "localhost" && location.hostname !== "127.0.0.1") {
+      var s = document.createElement("script");
+      s.async = true;
+      s.src = "https://www.googletagmanager.com/gtag/js?id=G-BH5JSTZ4GZ";
+      document.head.appendChild(s);
+      gtag("js", new Date());
+      gtag("config", "G-BH5JSTZ4GZ", { anonymize_ip: true });
+    }
   </script>
 </head>
 <body id="top">
 
   <!-- Cookie consent banner (production only) -->
   <div class="cookie-banner" id="cookie-banner" style="display:none;">
-    <p class="cookie-banner-text">This site uses cookies (Google Analytics) to understand how visitors use it. No personal data is sold.</p>
+    <p class="cookie-banner-text">This site uses cookies (Google Analytics) to understand how visitors use it.</p>
     <div class="cookie-banner-actions">
-      <button class="cookie-btn cookie-btn--accept" id="cookie-accept">Accept</button>
-      <button class="cookie-btn cookie-btn--decline" id="cookie-decline">Decline</button>
+      <button class="cookie-btn cookie-btn--ok" id="cookie-ok">Okay</button>
     </div>
   </div>
 
@@ -146,34 +141,17 @@
         });
       }
 
-      // Cookie consent banner + GA4 loader
+      // Cookie notice banner (analytics loaded by default)
       (function() {
         var banner = document.getElementById("cookie-banner");
-        var consent = localStorage.getItem("ga_consent");
-        var isProd = location.hostname !== "localhost" && location.hostname !== "127.0.0.1";
-        if (!consent && banner) {
+        var dismissed = localStorage.getItem("cookie_notice_dismissed");
+        if (!dismissed && banner) {
           banner.style.display = "flex";
         }
-        var acceptBtn = document.getElementById("cookie-accept");
-        var declineBtn = document.getElementById("cookie-decline");
-        if (acceptBtn) {
-          acceptBtn.addEventListener("click", function() {
-            localStorage.setItem("ga_consent", "accepted");
-            if (banner) banner.style.display = "none";
-            // Load GA4
-            var s = document.createElement("script");
-            s.async = true;
-            s.src = "https://www.googletagmanager.com/gtag/js?id=G-BH5JSTZ4GZ";
-            document.head.appendChild(s);
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag("js", new Date());
-            gtag("config", "G-BH5JSTZ4GZ", { anonymize_ip: true });
-          });
-        }
-        if (declineBtn) {
-          declineBtn.addEventListener("click", function() {
-            localStorage.setItem("ga_consent", "declined");
+        var okBtn = document.getElementById("cookie-ok");
+        if (okBtn) {
+          okBtn.addEventListener("click", function() {
+            localStorage.setItem("cookie_notice_dismissed", "1");
             if (banner) banner.style.display = "none";
           });
         }

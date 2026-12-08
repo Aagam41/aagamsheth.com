@@ -80,12 +80,12 @@
     background: #fff;
     color: #1a1a1a;
   }
-  .cookie-btn--accept {
+  .cookie-btn--ok {
     background: #1772d0;
     color: #fff;
     border-color: #1772d0;
   }
-  .cookie-btn--accept:hover {
+  .cookie-btn--ok:hover {
     background: #125a96;
   }
   @media (max-width: 600px) {
