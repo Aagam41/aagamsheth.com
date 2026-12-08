@@ -15,7 +15,8 @@
 
 site:
   title: "Aagam Sheth"
-  meta_description: "Aagam Sheth — Master's student in Computer Science at Ahmedabad University, working on computer vision and applied machine learning. CTO at Tirth Infotech."
+  meta_description: "Applying design and engineering principles to solve complex problems through sound analytical and creative skills"
+  url: "https://aagamsheth.com"
 
 header:
   name: "Aagam Sheth"
@@ -25,15 +26,17 @@ header:
     - "I enjoy conversations that wander from research to everyday things, so feel free to reach out if you would like to talk shop over coffee or compare notes on a good cycling route. I can be reached at my email below."
   photo: "assets/img/headshot.jpg"
   email: "contact.me@aagamsheth.com"
+  phone: "+91 787-804-6680"
   links:
     - label: "CV"
       url: "assets/files/aagamsheth-cv.pdf"
+      cv: false
     - label: "GitHub"
       url: "https://github.com/aagam41"
     - label: "LinkedIn"
       url: "https://www.linkedin.com/in/aagamsheth"
     - label: "LeetCode"
-      url: "https://leetcode.com/u/Aagam41/"
+      url: "tps://lhteetcode.com/u/Aagam41/"
     - label: "Kaggle"
       url: "https://www.kaggle.com/aagamsheth"
 

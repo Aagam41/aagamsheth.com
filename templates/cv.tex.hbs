@@ -1,24 +1,28 @@
 %-------------------------
-% Resume in LaTeX — auto-generated from site content
-% Based on Jake's Resume (MIT License)
-%------------------------
+% Resume Template
+% Author: Aagam Sheth
+% Description: Professional Resume for Software Engineering, Data Science & AI
+% Format: LaTeX
+% License: MIT
+%-------------------------
 
 \documentclass[letterpaper,10pt]{article}
 
-\usepackage[utf8]{inputenc}
-\usepackage[T1]{fontenc}
+
 \usepackage{latexsym}
 \usepackage[empty]{fullpage}
 \usepackage{titlesec}
 \usepackage{marvosym}
 \usepackage[usenames,dvipsnames]{color}
-\definecolor{accent}{HTML}{1772d0}
 \usepackage{verbatim}
 \usepackage{enumitem}
 \usepackage[hidelinks]{hyperref}
 \usepackage{fancyhdr}
 \usepackage[english]{babel}
 \usepackage{tabularx}
+\usepackage{xcolor}
+
+\definecolor{accent}{HTML}{1772D0}
 
 \pagestyle{fancy}
 \fancyhf{}
@@ -26,11 +30,12 @@
 \renewcommand{\headrulewidth}{0pt}
 \renewcommand{\footrulewidth}{0pt}
 
-\addtolength{\oddsidemargin}{-0.6in}
-\addtolength{\evensidemargin}{-0.6in}
-\addtolength{\textwidth}{1.2in}
-\addtolength{\topmargin}{-.6in}
-\addtolength{\textheight}{1.2in}
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-.5in}
+\addtolength{\textheight}{1.0in}
+
 
 \urlstyle{same}
 \raggedbottom
@@ -57,12 +62,21 @@
 
 %----------HEADING----------
 \begin{center}
-    \textbf{\Huge \scshape {{tex header.name}} } \\ \vspace{2pt}
-    \small {{tex header.email}} $|$ \href{https://aagamsheth.com}{\underline{aagamsheth.com}} $|$ \href{https://github.com/aagam41}{\underline{github.com/aagam41}} $|$ \href{https://www.linkedin.com/in/aagamsheth}{\underline{linkedin.com/in/aagamsheth}} $|$ \href{https://leetcode.com/u/Aagam41/}{\underline{leetcode.com/u/Aagam41}} $|$ \href{https://www.kaggle.com/aagamsheth}{\underline{kaggle.com/aagamsheth}}
-    \par \vspace{2pt}
-    \textnormal{Applying design and engineering principles to solve complex problems through sound analytical and creative skills}
+    \small
+
+    \textbf{\Huge \scshape {{tex header.name}} } \\
+    \vspace{1pt}
+    {{tex header.phone}} $|$ {{tex header.email}} \par
+    {\footnotesize
+        \href{ {{tex site.url}} }{ \underline{ {{tex site.url}} } } $|$
+        {{#each header.links}}
+            \href{ {{tex this.url}} }{ \underline{ {{tex this.label}} } } $|$
+        {{/each}}
+    } \par
+
+    \vspace{4pt}
+    \textnormal{ {{tex site.meta_description}} }
 \end{center}
-\vspace{-6pt}
 
 {{#each cvBlocks}}
 \section{ {{tex this.title}} }
