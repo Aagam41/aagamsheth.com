@@ -41,6 +41,7 @@
   <div class="cookie-banner" id="cookie-banner" style="display:none;">
     <p class="cookie-banner-text">This site uses cookies (Google Analytics) to understand how visitors use it.</p>
     <div class="cookie-banner-actions">
+      <span class="cookie-timer" id="cookie-timer"></span>
       <button class="cookie-btn cookie-btn--ok" id="cookie-ok">Dismiss</button>
     </div>
   </div>
@@ -141,19 +142,32 @@
         });
       }
 
-      // Cookie notice banner (analytics loaded by default)
+      // Cookie notice banner (analytics loaded by default) — auto-dismiss after 7s
       (function() {
         var banner = document.getElementById("cookie-banner");
+        var timerEl = document.getElementById("cookie-timer");
         var dismissed = localStorage.getItem("cookie_notice_dismissed");
         if (!dismissed && banner) {
           banner.style.display = "flex";
-        }
-        var okBtn = document.getElementById("cookie-ok");
-        if (okBtn) {
-          okBtn.addEventListener("click", function() {
-            localStorage.setItem("cookie_notice_dismissed", "1");
-            if (banner) banner.style.display = "none";
-          });
+          var remaining = 7;
+          if (timerEl) timerEl.textContent = "auto dismissing in " + remaining + "s";
+          var interval = setInterval(function() {
+            remaining--;
+            if (timerEl) timerEl.textContent = "auto dismissing in " + remaining + "s";
+            if (remaining <= 0) {
+              clearInterval(interval);
+              localStorage.setItem("cookie_notice_dismissed", "1");
+              if (banner) banner.style.display = "none";
+            }
+          }, 1000);
+          var okBtn = document.getElementById("cookie-ok");
+          if (okBtn) {
+            okBtn.addEventListener("click", function() {
+              clearInterval(interval);
+              localStorage.setItem("cookie_notice_dismissed", "1");
+              if (banner) banner.style.display = "none";
+            });
+          }
         }
       })();
 
