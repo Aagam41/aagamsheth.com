@@ -60,6 +60,7 @@
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     box-shadow: 0 1px 8px rgba(0, 0, 0, 0.14);
+    border: 1px solid lightgrey;
     font-size: 0.8125rem;
     line-height: 1.4;
     transition: transform 0.3s ease;

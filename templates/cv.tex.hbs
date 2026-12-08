@@ -86,7 +86,7 @@
 {{#each this.entries}}
     \item
         \textbf{ {{~tex institution~}} }~$|$~{{~tex dates~}} \hfill \textbf{\textcolor{accent}{ {{~tex grade~}} }}
-        {\par}\textbf{\textcolor{secondary}{ {{~tex degree~}} }}
+        {\par}\textbf{\textcolor{accent}{ {{~tex degree~}} }}
         {\small
             {{#if detail}}{\par}\textbf{ {{~tex detail~}} }{{/if}}
             {{#if courses}}{\par}\textbf{Coursework:} \textit{ {{~tex courses~}} }{{/if}}
@@ -114,7 +114,7 @@
     {{~#each roles}}
         \item \textbf{ {{~tex role~}} } \hfill \textbf{ {{~tex date_label~}} }
         {{#if context}}\par\textit{ {{~texBold context~}} }{{/if}}
-        \begin{itemize}[leftmargin=0.25in, label=$\bullet$, itemsep=0pt, parsep=0pt, topsep=0pt]
+        \begin{itemize}[leftmargin=0.25in, label=\textendash, itemsep=0pt, parsep=0pt, topsep=0pt]
         {{~#each description}}
             \item {{texBold this}}
         {{/each}}
