@@ -643,6 +643,9 @@
   .exp-company {
     @apply font-semibold text-base;
   }
+  .exp-sep {
+    @apply text-neutral-400 mx-1;
+  }
   .exp-location {
     @apply text-neutral-400 font-normal text-sm;
   }
