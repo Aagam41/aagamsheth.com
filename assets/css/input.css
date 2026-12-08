@@ -602,7 +602,7 @@
     font-weight: 700;
   }
   .exp-bullets {
-    list-style-type: disc;
+    list-style-type: circle;
     padding-left: 1.25rem;
     margin-top: 0.25rem;
   }
