@@ -34,6 +34,16 @@
       gtag("config", "G-BH5JSTZ4GZ", { anonymize_ip: true });
     }
   </script>
+  <!-- Microsoft Clarity (session replay + heatmaps, production only) -->
+  <script>
+    if (location.hostname !== "localhost" && location.hostname !== "127.0.0.1") {
+      (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+      })(window, document, "clarity", "script", "zpzk4sd5t2");
+    }
+  </script>
 </head>
 <body id="top">
 
@@ -171,16 +181,75 @@
         }
       })();
 
-      // Outbound click tracking (GA4)
+      // Enhanced click tracking (GA4) — tracks all clicks with section, element, coordinates
       document.addEventListener("click", function(e) {
-        var link = e.target.closest("a");
-        if (!link) return;
-        var url = link.getAttribute("href") || "";
-        if (url && (url.startsWith("http") || url.startsWith("assets/"))) {
-          if (typeof gtag === "function") {
-            gtag("event", "click", { link_url: url, link_text: (link.textContent || "").trim().slice(0, 50) });
-          }
+        var target = e.target.closest("a, button, .clickable-thumb, .entry-link");
+        if (!target) return;
+        var url = target.getAttribute("href") || target.getAttribute("data-src") || "";
+        var text = (target.textContent || target.getAttribute("alt") || "").trim().slice(0, 80);
+        var section = (target.closest("section") || {}).id || "unknown";
+        var elementType = target.tagName.toLowerCase();
+        if (target.classList.contains("clickable-thumb")) elementType = "image";
+        if (target.classList.contains("entry-link")) elementType = "link";
+        if (typeof gtag === "function") {
+          gtag("event", "click", {
+            element_type: elementType,
+            element_text: text,
+            link_url: url,
+            section: section,
+            click_x: e.clientX,
+            click_y: e.clientY
+          });
         }
+      });
+
+      // Scroll depth tracking (GA4) — fires at 25%, 50%, 75%, 100%
+      (function() {
+        var thresholds = [25, 50, 75, 100];
+        var fired = {};
+        function getScrollPercent() {
+          var h = document.documentElement;
+          var scrollTop = h.scrollTop || document.body.scrollTop;
+          var scrollHeight = h.scrollHeight - h.clientHeight;
+          if (scrollHeight <= 0) return 100;
+          return Math.round((scrollTop / scrollHeight) * 100);
+        }
+        window.addEventListener("scroll", function() {
+          var pct = getScrollPercent();
+          thresholds.forEach(function(t) {
+            if (pct >= t && !fired[t]) {
+              fired[t] = true;
+              if (typeof gtag === "function") {
+                gtag("event", "scroll_depth", { percent: t });
+              }
+            }
+          });
+        }, { passive: true });
+      })();
+
+      // Section view tracking (GA4) — fires when a section enters viewport
+      if ("IntersectionObserver" in window) {
+        var sectionObserver = new IntersectionObserver(function(entries) {
+          entries.forEach(function(entry) {
+            if (!entry.isIntersecting) return;
+            var id = entry.target.id;
+            if (id && typeof gtag === "function") {
+              gtag("event", "section_view", { section_id: id });
+            }
+          });
+        }, { threshold: 0.3 });
+        document.querySelectorAll("section[id]").forEach(function(sec) {
+          sectionObserver.observe(sec);
+        });
+      }
+
+      // Nav link click tracking (GA4)
+      document.querySelectorAll(".nav-links a, .site-nav a").forEach(function(link) {
+        link.addEventListener("click", function() {
+          if (typeof gtag === "function") {
+            gtag("event", "nav_click", { nav_item: (link.textContent || "").trim() });
+          }
+        });
       });
       var nav = document.getElementById("site-nav");
       var toggle = document.getElementById("nav-toggle");
