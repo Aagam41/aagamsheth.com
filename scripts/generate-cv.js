@@ -162,7 +162,15 @@ function generate() {
       entries = flat;
     }
     entries = entries.filter((e) => e.cv !== false);
-    return { id: sec.id, title: sec.title, entries: entries.map(prepEntry) };
+    // Group consecutive entries sharing an org (companyHeader flag)
+    let prevOrg = null;
+    entries = entries.map((entry) => {
+      const prepped = prepEntry(entry);
+      prepped.companyHeader = !!prepped.org && prepped.org !== prevOrg;
+      prevOrg = prepped.org || prevOrg;
+      return prepped;
+    });
+    return { id: sec.id, title: sec.title, entries };
   }
 
   // Cache loaded data by id

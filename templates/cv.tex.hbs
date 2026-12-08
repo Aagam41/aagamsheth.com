@@ -45,6 +45,13 @@
 
 \pdfgentounicode=1
 
+% Custom commands (from Jake's Resume)
+\newcommand{\resumeItem}[1]{ \item\small{ #1 \vspace{-2pt}} }
+\newcommand{\resumeSubheading}[4]{ \vspace{-2pt}\item \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r} \textbf{#1} & #2 \\ \textit{\small#3} & \textit{\small #4} \\ \end{tabular*}\vspace{-7pt} }
+\newcommand{\resumeSubSubheading}[2]{ \item \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r} \textit{\small#1} & \textit{\small #2} \\ \end{tabular*}\vspace{-7pt} }
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
 \begin{document}
 
 %----------HEADING----------
@@ -103,20 +110,26 @@
 {{/if}}
 {{#if (eq this.type "experience")}}
 {{#each this.entries}}
-  \item
-    \textbf{ {{tex role}} } \hfill {{tex dates_label}}
-    \par \hspace{0.25in}\textit{\small {{tex org}} }
-    {{#if context}}\par \hspace{0.25in}\textit{\small {{tex context}} }{{/if}}
-    {{#if descriptionIsArray}}
-      {{#each descriptionItems}}
-        \par \hspace{0.25in}\small {{{this}}}
-      {{/each}}
-    {{else}}
-      {{#if description}}
-        \par \hspace{0.25in}\small {{texBold description}}
-      {{/if}}
+  {{#if companyHeader}}
+    \resumeSubheading
+      { {{tex org}} }{ }
+      { {{tex location}} }{ }
+  {{/if}}
+  \resumeSubSubheading
+    { {{tex role}}{{#if context}} $|$ {{texBold context}}{{/if}} }{ {{tex dates_label}} }
+  {{#if descriptionIsArray}}
+    \resumeItemListStart
+    {{#each descriptionItems}}
+      \resumeItem{ {{{this}}} }
+    {{/each}}
+    \resumeItemListEnd
+  {{else}}
+    {{#if description}}
+      \resumeItemListStart
+      \resumeItem{ {{texBold description}} }
+      \resumeItemListEnd
     {{/if}}
-    \vspace{2pt}
+  {{/if}}
 {{/each}}
 {{/if}}
 {{#if (eq this.type "skills")}}
