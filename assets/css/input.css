@@ -591,19 +591,28 @@
   .entry-desc {
     @apply text-black mt-0.5 leading-snug;
   }
+  .highlight {
+    color: theme('colors.accent');
+    font-weight: 700;
+  }
   .entry-desc .highlight,
-  .entry-summary .highlight {
+  .entry-summary .highlight,
+  .exp-description .highlight {
     color: theme('colors.accent');
     font-weight: 700;
   }
   .exp-bullets {
-    @apply list-disc pl-5 mt-1 space-y-1;
+    list-style-type: disc;
+    padding-left: 1.25rem;
+    margin-top: 0.25rem;
   }
   .exp-bullets li {
-    @apply leading-snug;
+    line-height: 1.375;
+    margin-bottom: 0.25rem;
   }
   .exp-para {
-    @apply mt-0.5 leading-snug;
+    margin-top: 0.125rem;
+    line-height: 1.375;
   }
   .entry-links {
     @apply flex flex-wrap gap-x-3 gap-y-1 mt-1.5;
