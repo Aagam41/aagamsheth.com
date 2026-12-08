@@ -40,7 +40,10 @@
   <!-- Cookie consent banner (production only) -->
   <div class="cookie-banner" id="cookie-banner" style="display:none;">
     <p class="cookie-banner-text">This site uses cookies (Google Analytics) to understand how visitors use it.</p>
-    <span class="cookie-timer cookie-timer--clickable" id="cookie-timer"></span>
+    <div class="cookie-banner-actions">
+      <span class="cookie-timer" id="cookie-timer"></span>
+      <button class="cookie-dismiss" id="cookie-dismiss" aria-label="Dismiss">&times;</button>
+    </div>
   </div>
 
   <nav class="site-nav" id="site-nav" aria-label="Site navigation">
@@ -139,7 +142,7 @@
         });
       }
 
-      // Cookie notice banner (analytics loaded by default) — auto-dismiss after 20s, clickable timer
+      // Cookie notice banner (analytics loaded by default) — auto-dismiss after 20s
       (function() {
         var banner = document.getElementById("cookie-banner");
         var timerEl = document.getElementById("cookie-timer");
@@ -153,17 +156,22 @@
             if (timerEl) timerEl.textContent = "auto dismissing in " + remaining + "s";
             if (remaining <= 0) {
               clearInterval(interval);
-              localStorage.setItem("cookie_notice_dismissed", "1");
-              if (banner) banner.style.display = "none";
+              dismissBanner();
             }
           }, 1000);
-          if (timerEl) {
-            timerEl.style.cursor = "pointer";
-            timerEl.addEventListener("click", function() {
+          var dismissBtn = document.getElementById("cookie-dismiss");
+          if (dismissBtn) {
+            dismissBtn.addEventListener("click", function() {
               clearInterval(interval);
-              localStorage.setItem("cookie_notice_dismissed", "1");
-              if (banner) banner.style.display = "none";
+              dismissBanner();
             });
+          }
+          function dismissBanner() {
+            localStorage.setItem("cookie_notice_dismissed", "1");
+            if (banner) {
+              banner.classList.add("dismissing");
+              setTimeout(function() { banner.style.display = "none"; }, 300);
+            }
           }
         }
       })();
