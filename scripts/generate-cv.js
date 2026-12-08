@@ -156,7 +156,7 @@ function generate() {
       const flat = [];
       for (const org of entries) {
         for (const role of (org.roles || [])) {
-          flat.push({ ...role, org: org.org, org_url: org.org_url, logo: org.logo });
+          flat.push({ ...role, org: org.org, org_url: org.org_url, logo: org.logo, location: org.location });
         }
       }
       entries = flat;

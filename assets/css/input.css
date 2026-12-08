@@ -643,6 +643,9 @@
   .exp-company {
     @apply font-semibold text-base;
   }
+  .exp-location {
+    @apply text-neutral-400 font-normal;
+  }
   .exp-body {
     @apply flex-1 min-w-0;
   }

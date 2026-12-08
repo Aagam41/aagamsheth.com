@@ -6,6 +6,7 @@
 - org: "Tirth Infotech"
   org_url: "https://tirthinfotech.com"
   logo: "assets/img/logo-tirth-infotech.png"
+  location: "Ahmedabad, Gujarat, India"
   roles:
     - date: "2026-01-01"
       dates_label: "2026 - Present"
@@ -97,5 +98,8 @@
       dates_label: "Jun 2018 - Aug 2021"
       role: "Intern & Junior Developer"
       description:
-        - "Where it all started: five summers and part-time years maintaining **VB.NET** and **C#** WinForms applications for real clients with real deadlines. Customised over ==fifty Crystal Reports== to match exactly what each office wanted on paper, travelled to client sites for on-premise deployments and support, and learned early the discipline of shipping software other people depend on."
+        - "Where it all started: five summers and part-time years maintaining **VB.NET** and **C#** WinForms applications for real clients with real deadlines."
+        - "Customised over ==fifty Crystal Reports== to match exactly what each office wanted on paper."
+        - "Travelled to client sites for on-premise deployments and support."
+        - "learned early the discipline of shipping software other people depend on."
       template: "default"
