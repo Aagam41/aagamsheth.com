@@ -651,8 +651,18 @@
       flex-basis: 100%;
       margin-top: 0.25rem;
     }
-    .exp-dates {
+    .exp-role {
       flex-basis: 100%;
+    }
+    .exp-item {
+      margin-top: 0;
+      margin-bottom: 0.5rem;
+    }
+    .exp-company-line {
+      margin-bottom: 0.25rem;
+    }
+    .exp-role-line {
+      gap: 0.25rem;
     }
   }
   .exp-company {
