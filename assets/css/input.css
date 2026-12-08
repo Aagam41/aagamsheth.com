@@ -640,11 +640,14 @@
   .exp-logo--inline {
     @apply w-4 h-4 rounded-full inline-block align-middle mr-1 shrink-0;
   }
+  .exp-company-group {
+    @apply inline-flex items-center gap-1;
+  }
   .exp-company {
     @apply font-semibold text-base;
   }
   .exp-sep {
-    @apply text-neutral-400 mx-1;
+    @apply text-neutral-400 mx-0.5;
   }
   .exp-location {
     @apply text-neutral-400 font-normal text-sm;
