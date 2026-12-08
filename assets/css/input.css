@@ -644,7 +644,7 @@
     @apply font-semibold text-base;
   }
   .exp-location {
-    @apply text-neutral-400 font-normal;
+    @apply text-neutral-400 font-normal text-sm;
   }
   .exp-body {
     @apply flex-1 min-w-0;
