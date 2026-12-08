@@ -68,10 +68,10 @@
     \vspace{1pt}
     {{tex header.phone}} $|$ {{tex header.email}} \par
     {\footnotesize
-        \href{ {{tex site.url}} }{ \underline{ {{tex site.url}} } } $|$
-        {{#each header.links}}
-            \href{ {{tex this.url}} }{ \underline{ {{tex this.label}} } } $|$
-        {{/each}}
+        \href{ {{~tex site.url~}} }{\underline{ {{~tex site.url~}} }} $|$
+        {{#each header.links~}}
+            \href{ {{~tex this.url~}} }{\underline{ {{~tex this.label~}} }}{{#unless @last}} $|$ {{/unless}}
+        {{~/each~}}
     } \par
 
     \vspace{4pt}
