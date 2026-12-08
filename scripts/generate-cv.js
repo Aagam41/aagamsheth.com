@@ -33,6 +33,25 @@ function readYaml(relPath) {
   return yaml.load(fs.readFileSync(fullPath, "utf8"));
 }
 
+// Recursively remove elements where cv === false from a data tree.
+// Handles arrays (filters out elements) and objects (removes cv key, recurses).
+function filterCvFalse(obj) {
+  if (Array.isArray(obj)) {
+    return obj
+      .filter((item) => !(item && typeof item === "object" && item.cv === false))
+      .map((item) => filterCvFalse(item));
+  }
+  if (obj && typeof obj === "object") {
+    const result = {};
+    for (const [key, value] of Object.entries(obj)) {
+      if (key === "cv") continue; // skip the cv flag itself
+      result[key] = filterCvFalse(value);
+    }
+    return result;
+  }
+  return obj;
+}
+
 function latexEscape(str) {
   if (str == null) return "";
   return String(str)
@@ -135,7 +154,8 @@ const CV_SECTION_MAP = {
 function generate() {
   console.log("Generating CV PDF...");
 
-  const siteConfig = readYaml("content/site.yaml");
+  const rawSiteConfig = readYaml("content/site.yaml");
+  const siteConfig = filterCvFalse(rawSiteConfig);
   const { site, header, sections } = siteConfig;
 
   if (!sections || !Array.isArray(sections)) {
@@ -148,6 +168,7 @@ function generate() {
     const sec = sections.find((s) => s.id === id);
     if (!sec || sec.enabled === false) return null;
     let entries = readYaml(sec.content_file);
+    entries = filterCvFalse(entries);
     if (!Array.isArray(entries)) return null;
     // Flatten org-rooted experience entries (org -> roles[]) into flat role entries
     if (entries.length > 0 && entries[0].roles) {
