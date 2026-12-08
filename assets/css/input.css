@@ -632,7 +632,7 @@
     @apply leading-snug;
   }
   .exp-company-line {
-    @apply flex items-center gap-2.5 mb-1.5;
+    @apply flex items-center flex-wrap gap-2.5 mb-1.5;
   }
   .exp-logo {
     @apply w-9 h-9 rounded-full object-cover shrink-0;
@@ -642,6 +642,18 @@
   }
   .exp-company-group {
     @apply inline-flex items-center gap-1;
+  }
+  .exp-location-group {
+    @apply inline-flex items-center;
+  }
+  .exp-links-group {
+    @apply inline-flex items-center;
+  }
+  @media (max-width: 600px) {
+    .exp-location-group {
+      flex-basis: 100%;
+      margin-top: 0.25rem;
+    }
   }
   .exp-company {
     @apply font-semibold text-base;
