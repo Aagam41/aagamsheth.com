@@ -49,7 +49,8 @@
 \newcommand{\resumeItem}[1]{ \item\small{ #1 \vspace{-2pt}} }
 \newcommand{\resumeSubheading}[4]{ \vspace{-2pt}\item \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r} \textbf{#1} & #2 \\ \textit{\small#3} & \textit{\small #4} \\ \end{tabular*}\vspace{-7pt} }
 \newcommand{\resumeSubSubheading}[2]{ \item \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r} \textit{\small#1} & \textit{\small #2} \\ \end{tabular*}\vspace{-7pt} }
-\newcommand{\resumeItemListStart}{\begin{itemize}[label=$\bullet$]}
+\newcommand{\resumeItemListStart}{\begin{itemize}[itemsep=0pt, parsep=0pt, topsep=0pt]}
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
 \newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
 
 \begin{document}
@@ -65,7 +66,7 @@
 
 {{#each cvBlocks}}
 \section{ {{tex this.title}} }
-\begin{itemize}[leftmargin=0.15in, label={}, itemsep=2pt, parsep=0pt, topsep=2pt]
+\begin{itemize}[leftmargin=0.15in, label={}]
 {{#if (eq this.type "education")}}
 {{#each this.entries}}
   \item
