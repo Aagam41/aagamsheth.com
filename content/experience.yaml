@@ -9,7 +9,7 @@
   location: "Ahmedabad, Gujarat, India"
   roles:
     - date: "2026-01-01"
-      dates_label: "2026 - Present"
+      date_label: "2026 - Present"
       role: "Principal Engineer"
       context: "Technology strategy & delivery leadership"
       description:
@@ -20,7 +20,7 @@
         - I review critical diffs personally and step into thorny performance or security problems directly.
       template: "default"
     - date: "2023-01-01"
-      dates_label: "Jan 2023 - Aug 2025"
+      date_label: "Jan 2023 - Aug 2025"
       role: "Systems Architect & Full Stack Developer"
       context: "Archives Portal — Gujarat State Archives & Food and Drugs Control Administration"
       description:
@@ -37,7 +37,7 @@
         - "Implemented a **dynamically generated, segregated search panel** supporting complex search conditions based on available metadata."
       template: "default"
     - date: "2024-07-01"
-      dates_label: "Jul 2024 - Mar 2025"
+      date_label: "Jul 2024 - Mar 2025"
       role: "Full Stack Developer"
       context: "SahajPranali — Collector Office, Buldhana (Government of Maharashtra)"
       description:
@@ -52,7 +52,7 @@
           url: "https://sahajpranali.safevaults.in/"
       template: "default"
     - date: "2022-05-01"
-      dates_label: "May 2022"
+      date_label: "May 2022"
       role: "Developer"
       context: "Document Retrieval Portal — GSHSEB"
       description:
@@ -63,7 +63,7 @@
         - "Deployed **solo-instance** on AWS LightSail with Django and PostgreSQL."
       template: "default"
     - date: "2022-03-01"
-      dates_label: "Mar 2022 - Present"
+      date_label: "Mar 2022 - Present"
       role: "Developer"
       context: "Objection Raising System — State Recruitment Boards"
       description:
@@ -80,7 +80,7 @@
           url: "https://gpsc.safevaults.in/login/"
       template: "default"
     - date: "2021-12-01"
-      dates_label: "Dec 2021 - Aug 2022"
+      date_label: "Dec 2021 - Aug 2022"
       role: "Developer"
       context: "Stock Management System — GSHSEB"
       description:
@@ -95,7 +95,7 @@
           url: "https://gseb.safevaults.in/"
       template: "default"
     - date: "2018-06-01"
-      dates_label: "Jun 2018 - Aug 2021"
+      date_label: "Jun 2018 - Aug 2021"
       role: "Intern & Junior Developer"
       description:
         - "Where it all started: five summers and part-time years maintaining **VB.NET** and **C#** WinForms applications for real clients with real deadlines."

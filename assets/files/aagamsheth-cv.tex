@@ -23,6 +23,7 @@
 \usepackage{xcolor}
 
 \definecolor{accent}{HTML}{1772D0}
+\definecolor{secondary}{HTML}{008C85}
 
 \pagestyle{fancy}
 \fancyhf{}
@@ -68,213 +69,120 @@
     \vspace{1pt}
     +91 787-804-6680 $|$ contact.me@aagamsheth.com \par
     {\footnotesize
-        \href{https://aagamsheth.com}{\underline{https://aagamsheth.com}} $|$
+        \href{https://aagamsheth.com}{\underline{aagamsheth.com}} $|$
         \href{https://github.com/aagam41}{\underline{github.com/aagam41}} $|$ 
         \href{https://www.linkedin.com/in/aagamsheth}{\underline{linkedin.com/in/aagamsheth}} $|$ 
         \href{https://leetcode.com/u/Aagam41/}{\underline{leetcode.com/u/Aagam41/}} $|$ 
         \href{https://www.kaggle.com/aagamsheth}{\underline{kaggle.com/aagamsheth}}
     } \par
 
-    \vspace{5pt}
-    \textnormal{ Applying design and engineering principles to solve complex problems through sound analytical and creative skills }
+    \vspace{4pt}
+    \textnormal{Applying design and engineering principles to solve complex problems through sound analytical and creative skills}
 \end{center}
 
-\section{ Education }
-\begin{itemize}[leftmargin=0.15in, label={}]
-  \item
-    \textbf{ Ahmedabad University } | 2025 - Present \hfill \textbf{ CGPA 3.45/4.00 (in progress) }
-    \par \textbf{ M.Tech in Computer Science and Engineering (Data Science \& Analysis and Artificial Intelligence) }
-    \par \hspace{0.25in}\textit{\small School of Engineering and Applied Science }
-    \par \hspace{0.25in}\textit{\small Coursework: Deep Learning, Computer Vision, Large Scale Cloud Computing, Research Methodology }
-    \vspace{4pt}
-  \item
-    \textbf{ New L. J. Institute of Engineering and Technology } | 2021 - 2024 \hfill \textbf{ CGPA 9.71 }
-    \par \textbf{ B.E. in Computer Science and Engineering (Artificial Intelligence and Machine Learning) }
-    \par \hspace{0.25in}\textit{\small Gujarat Technological University }
-    \par \hspace{0.25in}\textit{\small Coursework: Advanced Data Structures, Artificial Intelligence, Machine Learning, Computer Vision, Big Data Analytics }
-    \vspace{4pt}
-  \item
-    \textbf{ Government Polytechnic, Ahmedabad } | 2018 - 2021 \hfill \textbf{ CGPA 9.76 }
-    \par \textbf{ HSC (Diploma in Information Technology) }
-    \par \hspace{0.25in}\textit{\small Gujarat Technological University }
-    \par \hspace{0.25in}\textit{\small Coursework: Programming Fundamentals, Web Technologies, Database Management, Operating Systems, Computer Networks }
-    \vspace{4pt}
-\end{itemize}
-
-\section{ Publications }
-\begin{itemize}[leftmargin=0.15in, label={}]
-  \item
-    \textbf{ Label-Efficient Sclera Segmentation with Foundation Models: SSBC 2026 } \hfill 2026-09-01
-    \par \hspace{0.25in}\textit{\small IEEE International Joint Conference on Biometrics (IJCB) 2026 --- Sclera Segmentation Benchmarking Competition (SSBC) }
-      \par \hspace{0.25in}\small Summary of the SSBC 2026 competition at IJCB, a sclera segmentation benchmark with two tracks --- fully supervised foundation-model adaptation on annotated data (Track 1), and label-efficient learning restricted to unlabelled imagery (Track 2). We (Ahmedabad University) participated with two models: \textbf{VLS-SegNet} (ranked 4th in Track 1, F1 0.813, Precision 0.782, Recall 0.880, IoU 0.707) and \textbf{U2Net-SSL} (ranked 5th in Track 2, F1 0.668, Precision 0.701, Recall 0.722, IoU 0.546).
-    \vspace{2pt}
-  \item
-    \textbf{ AI4Life Open Calls and Public Challenges: why, how, and what we have learned. } \hfill 2026-06-01
-    \par \hspace{0.25in}\textit{\small Preprint, 2026 }
-      \par \hspace{0.25in}\small Participated in the AI4Life Calcium Imaging Denoising Challenge (CIDC 2025), which drew 58 registrants and 43 successful submissions across content-generalization and noise-level-generalization tracks. Our \textbf{Restormer3D} model topped all four leaderboards (preliminary and final phases of both tracks), placing 1st overall.
-    \vspace{2pt}
-\end{itemize}
-
-\section{ Research Projects }
-\begin{itemize}[leftmargin=0.15in, label={}]
-  \item
-    \textbf{ Improving Online Trackers via Classical ML Feature Evolution } \hfill Jan–Apr 2026
-    \par \hspace{0.25in}\textit{\small Ahmedabad University  -  CSE 623 (Machine Learning) }
-      \par \hspace{0.25in}\small Improves existing online multi-object trackers by measuring feature evolution of objects over time using classical machine-learning models. Evaluated on UAV VisDrone videos. Instead of relying on appearance or ReID deep networks we extract hand-crafted classical features from tracklets. We train Random Forest and gradient-boosted classifiers to decide when a new detection belongs to an existing identity. This reduces ID switches. Plugged into a BoT-SORT-style association pipeline with Hungarian assignment and Kalman filtering. The classical stack produced steadier identity consistency and higher MOTA and IDF1 than the baseline trackers.
-    \vspace{2pt}
-  \item
-    \textbf{ Small Object Detection \& Tracking for UAV Videos } \hfill Jan–Apr 2026
-    \par \hspace{0.25in}\textit{\small Ahmedabad University  -  CSE 641 (Computer Vision) }
-      \par \hspace{0.25in}\small Small-object detection and multi-object tracking in UAV VisDrone footage. Compares four pipelines. YOLOv8n plus BotSort is the baseline but misses small objects. YOLO11 plus BotSort improves detection but still struggles. YOLO11 plus SAHI plus BotSort helps small objects but tracking becomes unstable. YOLO11 plus SAHI plus BotSort plus Siamese ReID gives the best tracking stability with fewer ID switches. Hyperparameters tuned with Optuna Bayesian optimisation. Siamese networks trained with contrastive loss for re-identification.
-    \vspace{2pt}
-  \item
-    \textbf{ SCAT3D: Spatio-Temporal Self-Supervised Denoising for 3D Calcium Imaging in Two-Photon Microscopy } \hfill Jan–Apr 2026
-    \par \hspace{0.25in}\textit{\small Ahmedabad University  -  CSE 602 (Deep Learning) }
-      \par \hspace{0.25in}\small SCAT3D is a self-supervised spatio-temporal denoising model for 3D calcium imaging in two-photon microscopy. It learns from noisy data alone without any ground-truth. The architecture is a U-Net built from multi-Dconv head transposed attention blocks. It handles calcium transients with structured spatial and temporal noise. Designed for real-world microscopy where clean reference images are unavailable.
-    \vspace{2pt}
-  \item
-    \textbf{ Early Sepsis Detection from Electronic Health Records } \hfill Jan–Mar 2026
-    \par \hspace{0.25in}\textit{\small Ahmedabad University  -  CSE 620 (Data Science Lab) }
-      \par \hspace{0.25in}\small Sepsis moves fast so early warning matters. Built an ML pipeline over MIMIC-IV ICU electronic health records. Engineered time-series clinical features and handled missingness with imputation. After SMOTE balancing for class rarity tuned LightGBM and XGBoost ensembles for recall. Reached 0.921 ROC-AUC and 0.812 PR-AUC at roughly 83.6\% recall. SHAP explanations keep every alert interpretable.
-    \vspace{2pt}
-  \item
-    \textbf{ LayoutLM vs. RoBERTa for Document Understanding } \hfill Aug–Nov 2025
-    \par \hspace{0.25in}\textit{\small Ahmedabad University  -  CSE 520 (AI Lab) }
-      \par \hspace{0.25in}\small How much does layout matter for document understanding? Benchmarked text-only RoBERTa against multimodal LayoutLMv3 on the DocILE dataset. Tasks included classification and key-information extraction. Contrasted full fine-tuning with PEFT/LoRA adapters under OCR-based pipelines. The layout-aware transformer won with 0.756 accuracy and 0.704 F1. This validates multimodality as the right default for document AI.
-    \vspace{2pt}
-  \item
-    \textbf{ Reflex-Based Control \& A* Planning for a Planetary Rover } \hfill Oct–Nov 2025
-    \par \hspace{0.25in}\textit{\small Ahmedabad University  -  CSE 521 (Artificial Intelligence) }
-      \par \hspace{0.25in}\small For planetary exploration energy is scarcer than compute. This rover pairs reflex-based reactive control with A* path planning. Custom terrain-aware and Euclidean heuristics guide search on simulated grid worlds. Terrain-aware variants kept paths near-optimal. An energy-cost heuristic traded about 30\% more expanded nodes and runtime for routes that respect battery budgets. A study in matching search strategy to mission constraints.
-    \vspace{2pt}
-\end{itemize}
-
-\section{ Engineering Projects }
-\begin{itemize}[leftmargin=0.15in, label={}]
-  \item
-    \textbf{ CloudShift --- A Cluster-Imbalance-Aware Scheduler for VM Live Migration } \textit{\small Ahmedabad University  -  CSE 606 (Cloud and Large Scale Computing) } \hfill Aug–Nov 2026
-      \par \hspace{0.25in}\small Adaptive live VM migration scheduler for multi-node OpenStack clusters. Uses Prometheus monitoring and Placement-based resource analysis. Automates intelligent workload migration across compute nodes. Includes a cluster imbalance-aware live migration scheduler. HA multi-node Ansible testbed with 8-node Kolla-Ansible deployment. Features live migration scheduling, billing dashboards, and GlusterFS storage.
-    \vspace{2pt}
-  \item
-    \textbf{ Habbitly --- Personal Productivity Analyzer with Propositional Logic } \textit{\small Ahmedabad University  -  CSE 601 (Computational Thinking) } \hfill Aug–Dec 2025
-      \par \hspace{0.25in}\small Habit-tracking and productivity-analysis app. Evaluates daily activities against user-defined logical rules. Uses propositional logic and truth tables. Generates truth tables for each rule. Evaluates daily logs against those rules. Visualizes consistency of each activity and rule satisfaction. Full-stack Next.js plus Django REST app. Includes a Python logic engine for normalization, tokenization, and rule evaluation. Exposes decomposition, abstraction, and algorithm design as first-class concepts in the UI.
-    \vspace{2pt}
-  \item
-    \textbf{ React Headless Token Auth }
-      \par \hspace{0.25in}\small Open-source contribution to a headless React authentication library. Token expiration was breaking sessions silently. Fixed the expiry handling with setTimeout and an expiration context. Improved the developer experience with new hooks, contexts, and Axios request interceptors. All work went upstream through reviewed pull requests.
-    \vspace{2pt}
-  \item
-    \textbf{ Django Dynamic Models }
-      \par \hspace{0.25in}\small Contribution to django-dynamic-models. This library creates Django models at runtime instead of in source code. Useful for metadata-driven systems like our archival platform. Resolved long-standing stability bugs around dynamic model registration. Closed five issues. Landed three accepted pull requests. Rewrote the contributor documentation.
-    \vspace{2pt}
-  \item
-    \textbf{ Django DB File Storage }
-      \par \hspace{0.25in}\small Fork-and-patch of django-db-file-storage. Stores uploaded files in the database rather than on the filesystem. Migrated the codebase to Django 4.x. Fixed NameException crashes caused by Windows path-separator logic. Patch submitted upstream and publicly credited by the Berlin Institute of Health.
-    \vspace{2pt}
-  \item
-    \textbf{ SPAPAS --- Student Prediction and Performance Analysis System } \textit{\small Government Polytechnic Ahmedabad } \hfill Jan–Mar 2021
-      \par \hspace{0.25in}\small A Django-based system using linear and logistic regression to predict student performance. Visualizes insights through dashboards for data-driven academic evaluation. Built during internship at Government Polytechnic Ahmedabad. Covers purchase orders, sales orders, and transport movements. Includes spreadsheet bulk-upload and user management for administrators.
-    \vspace{2pt}
-\end{itemize}
-
-\section{ Work Experience }
-\begin{itemize}[leftmargin=0.15in, label={}]
-    \resumeSubheading
-      { Tirth Infotech }{ }
-      { Ahmedabad, Gujarat, India }{ }
-  \resumeSubSubheading
-    { Principal Engineer }{ 2026 - Present }
-    \par \hspace{0.25in}\textit{\small Technology strategy \& delivery leadership }
-    \resumeItemListStart
-      \resumeItem{ Own the \textcolor{accent}{\textbf{technical direction}} of every Tirth Infotech engagement end to end. }
-      \resumeItem{ From bid-stage architecture and estimation through security reviews, deployment sign-off, and post-launch support. }
-      \resumeItem{ Choose stacks per project constraint rather than fashion. }
-      \resumeItem{ Hands-on across the \textcolor{accent}{\textbf{whole stack}}: I design, build, and ship the systems myself. }
-      \resumeItem{ I review critical diffs personally and step into thorny performance or security problems directly. }
-    \resumeItemListEnd
-  \resumeSubSubheading
-    { Systems Architect \& Full Stack Developer }{ Jan 2023 - Aug 2025 }
-    \par \hspace{0.25in}\textit{\small Archives Portal --- Gujarat State Archives \& Food and Drugs Control Administration }
-    \resumeItemListStart
-      \resumeItem{ Deployed the platform at the \textcolor{accent}{\textbf{Gujarat State Data Centre (GSDC)}} using both shared and dedicated server infrastructure. }
-      \resumeItem{ Configured a \textbf{three-server DMZ architecture}, with dedicated servers for the \textit{web application, PostgreSQL, and MongoDB}. }
-      \resumeItem{ Successfully \textcolor{accent}{\textbf{passed two security audits}} conducted by a \textbf{CERT-In empanelled company} for deployment on GSDC infrastructure. }
-      \resumeItem{ Developed \textbf{RESTful APIs} using \textbf{Django} and \textbf{Django REST Framework (DRF)} to store and retrieve archival documents. }
-      \resumeItem{ Integrated a \textbf{React.js frontend} for efficient and smooth interactive client elements. }
-      \resumeItem{ Scripted complex \textbf{SQL queries, procedures, views, functions, and dynamic data models} for querying PostgreSQL. }
-      \resumeItem{ Initialized a \textbf{Gujarati dictionary} for \textit{full-text search capabilities} using PostgreSQL \textbf{TsVector lexemes}. }
-      \resumeItem{ Site can cater to any sort of metadata and dynamically create \textcolor{accent}{\textbf{admin pages and views}} without code changes. }
-      \resumeItem{ Developed an API endpoint supporting \textbf{HTTP Ranged Requests (RFC 7233)} for efficient large-document downloads. }
-      \resumeItem{ Optimized performance through \textbf{hash-table-based caching} of frequently accessed client and server functions. }
-      \resumeItem{ Implemented a \textbf{dynamically generated, segregated search panel} supporting complex search conditions based on available metadata. }
-    \resumeItemListEnd
-  \resumeSubSubheading
-    { Full Stack Developer }{ Jul 2024 - Mar 2025 }
-    \par \hspace{0.25in}\textit{\small SahajPranali --- Collector Office, Buldhana (Government of Maharashtra) }
-    \resumeItemListStart
-      \resumeItem{ Built \textcolor{accent}{\textbf{SahajPranali}} for the Collector Office in Buldhana, digitising land-revenue records: 7/12 extracts, mutation entries, land-acquisition files, and registers. }
-      \resumeItem{ Search by district, taluka, village, and case number. }
-      \resumeItem{ Designed a secure dual-login model: \textcolor{accent}{\textbf{OTP verification}} for citizens alongside \textbf{role-based access} for officials. }
-      \resumeItem{ Added watermarking and audit logging on every document view and download. }
-      \resumeItem{ Paid online downloads cut office visits and physical record handling. }
-      \resumeItem{ Sped up citizen services while preserving the legacy archive. }
-    \resumeItemListEnd
-  \resumeSubSubheading
-    { Developer }{ May 2022 }
-    \par \hspace{0.25in}\textit{\small Document Retrieval Portal --- GSHSEB }
-    \resumeItemListStart
-      \resumeItem{ Shipped in \textcolor{accent}{\textbf{weeks, not months}}. }
-      \resumeItem{ A Karobari document retrieval portal for GSHSEB. }
-      \resumeItem{ Built on a \textbf{static-generation model} chosen after analysing how often the client's metadata actually changed (rarely). }
-      \resumeItem{ Static pages plus an \textbf{AJAX search-suggestion panel} beat a heavier dynamic stack on \textcolor{accent}{\textbf{cost, speed, and reliability}}. }
-      \resumeItem{ Deployed \textbf{solo-instance} on AWS LightSail with Django and PostgreSQL. }
-    \resumeItemListEnd
-  \resumeSubSubheading
-    { Developer }{ Mar 2022 - Present }
-    \par \hspace{0.25in}\textit{\small Objection Raising System --- State Recruitment Boards }
-    \resumeItemListStart
-      \resumeItem{ Recruitment exams attract objections by the thousand. This platform is where candidates file them and boards resolve them. }
-      \resumeItem{ Developed the Django + MS SQL Server system deployed on AWS behind Apache Httpd and mod\_wsgi. }
-      \resumeItem{ Profiling showed a cryptographic hash burning CPU on every request. }
-      \resumeItem{ Replaced it with a custom \textbf{XOR integrity check}. Roughly \textcolor{accent}{\textbf{70\% CPU saved}} across all eight cores. }
-      \resumeItem{ Headroom for about \textcolor{accent}{\textbf{5,000 requests per minute}} on a single instance. }
-      \resumeItem{ Hot queries moved to \textbf{Transact-SQL stored procedures}. }
-      \resumeItem{ Django hardened for thread safety under \textbf{Apache MPM Prefork} (10 processes x 100 threads). }
-      \resumeItem{ Still maintain the system today. }
-    \resumeItemListEnd
-  \resumeSubSubheading
-    { Developer }{ Dec 2021 - Aug 2022 }
-    \par \hspace{0.25in}\textit{\small Stock Management System --- GSHSEB }
-    \resumeItemListStart
-      \resumeItem{ Custom stock management and tracking for GSHSEB. }
-      \resumeItem{ Covers purchase orders, sales orders, and internal and external transport movements across warehouses. }
-      \resumeItem{ Designed an \textcolor{accent}{\textbf{ACID-compliant schema}} that kept accounting modules consistent. }
-      \resumeItem{ Built \textcolor{accent}{\textbf{more than ten reports}} shaped around how each office actually works. }
-      \resumeItem{ Gave administrators \textbf{spreadsheet bulk-upload} plus user management. }
-      \resumeItem{ \textbf{Django + PostgreSQL} on AWS LightSail behind Apache. }
-    \resumeItemListEnd
-  \resumeSubSubheading
-    { Intern \& Junior Developer }{ Jun 2018 - Aug 2021 }
-    \resumeItemListStart
-      \resumeItem{ Where it all started: five summers and part-time years maintaining \textbf{VB.NET} and \textbf{C\#} WinForms applications for real clients with real deadlines. }
-      \resumeItem{ Customised over \textcolor{accent}{\textbf{fifty Crystal Reports}} to match exactly what each office wanted on paper. }
-      \resumeItem{ Travelled to client sites for on-premise deployments and support. }
-      \resumeItem{ learned early the discipline of shipping software other people depend on. }
-    \resumeItemListEnd
-\end{itemize}
-
-\section{ Skills }
-\begin{itemize}[leftmargin=0.15in, label={}]
-  \item \small
-    \textbf{ Languages }{: Python, C/C++, C\#, VB.NET, JavaScript, SQL, HTML/CSS, TypeScript, Kotlin, Java, Bash / Shell, YAML } \\
-    \textbf{ ML / Deep Learning \& Computer Vision }{: TensorFlow/Keras, PyTorch, Scikit-Learn, Hugging Face Transformers, Ultralytics YOLO, SAHI (tiling inference), OpenCV, Noise2Noise / Noise2Void, Pandas, NumPy, Matplotlib, Seaborn, Optuna, SHAP, SciPy, ONNX, ONNX Runtime, CUDA, pynvml } \\
-    \textbf{ Web \& Backend Frameworks }{: Django, Django REST Framework, Next.js, React.js, jQuery, .NET Framework, Tailwind CSS, Handlebars, js-yaml, shadcn/ui, SimpleJWT, React Native, Expo, PostCSS, ESLint, Jinja, DataTables.js, Chart.js } \\
-    \textbf{ Databases \& Messaging }{: PostgreSQL, MySQL, MS SQL Server, MongoDB, Redis, RabbitMQ, psycopg2 } \\
-    \textbf{ Mobile \& Android }{: Android, CameraX, ML Kit, LiteRT, React Native SVG } \\
-    \textbf{ DevOps \& Servers }{: AWS (Elastic Services, RDS, SageMaker, LightSail), Docker, Nginx, Apache httpd / mod\_wsgi, Cron / Celery, Prometheus / Grafana, GitHub Actions, OpenStack, Ansible, Kolla, Qt } \\
-    \textbf{ Techniques }{: PEFT / LoRA fine-tuning, Multi-object tracking (BoT-SORT, Kalman), Classical descriptors (SIFT, HoG, LBP), Feature engineering \& SMOTE, Full-text search (TsVector), REST API design, T-SQL stored procedures } \\
-    \textbf{ Tools \& Platforms }{: Git / GitHub / Gitea, GitHub Pages, LaTeX, JupyterLab, Power BI, Postman / Insomnia, Figma, Crystal Reports, Ubuntu / RHEL / Windows Server } \\
-\end{itemize}
-
-
-\end{document}
+\section{Education}\begin{itemize}[leftmargin=0.15in, label={}, itemsep=8pt, parsep=0pt]
+    \item
+        \textbf{Ahmedabad University}~$|$~2025 - Present\hfill \textbf{\textcolor{accent}{CGPA 3.45/4.00 (in progress)}}
+        {\par}\textbf{\textcolor{secondary}{M.Tech in Computer Science and Engineering (Data Science \& Analysis and Artificial Intelligence)}}
+        {\small
+            {\par}\textbf{School of Engineering and Applied Science}
+            {\par}\textbf{Coursework:} \textit{Deep Learning, Computer Vision, Large Scale Cloud Computing, Research Methodology}
+        }
+    \item
+        \textbf{New L. J. Institute of Engineering and Technology}~$|$~2021 - 2024\hfill \textbf{\textcolor{accent}{CGPA 9.71}}
+        {\par}\textbf{\textcolor{secondary}{B.E. in Computer Science and Engineering (Artificial Intelligence and Machine Learning)}}
+        {\small
+            {\par}\textbf{Gujarat Technological University}
+            {\par}\textbf{Coursework:} \textit{Advanced Data Structures, Artificial Intelligence, Machine Learning, Computer Vision, Big Data Analytics}
+        }
+    \item
+        \textbf{Government Polytechnic, Ahmedabad}~$|$~2018 - 2021\hfill \textbf{\textcolor{accent}{CGPA 9.76}}
+        {\par}\textbf{\textcolor{secondary}{HSC (Diploma in Information Technology)}}
+        {\small
+            {\par}\textbf{Gujarat Technological University}
+            {\par}\textbf{Coursework:} \textit{Programming Fundamentals, Web Technologies, Database Management, Operating Systems, Computer Networks}
+        }
+\end{itemize}\section{Publications}\begin{itemize}[leftmargin=0.15in, label={}, itemsep=8pt, parsep=0pt]
+    \item
+        \textbf{Label-Efficient Sclera Segmentation with Foundation Models: SSBC 2026} \hfill { Sep 2026 }
+        {\par}\textbf{\footnotesize{IEEE International Joint Conference on Biometrics (IJCB) 2026 --- Sclera Segmentation Benchmarking Competition (SSBC)}}
+        {\par}\small Summary of the SSBC 2026 competition at IJCB, a sclera segmentation benchmark with two tracks --- fully supervised foundation-model adaptation on annotated data (Track 1), and label-efficient learning restricted to unlabelled imagery (Track 2). We (Ahmedabad University) participated with two models: \textcolor{accent}{\textbf{VLS-SegNet}} (\textbf{ranked 4th in Track 1, F1 0.813, Precision 0.782, Recall 0.880, IoU 0.707}) and \textcolor{accent}{\textbf{U2Net-SSL}} (\textbf{ranked 5th in Track 2, F1 0.668, Precision 0.701, Recall 0.722, IoU 0.546}).
+    \item
+        \textbf{AI4Life Open Calls and Public Challenges: why, how, and what we have learned.} \hfill { Jun 2026 }
+        {\par}\textbf{\footnotesize{Preprint, 2026}}
+        {\par}\small Participated in the AI4Life Calcium Imaging Denoising Challenge (CIDC 2025), which drew 58 registrants and 43 successful submissions across content-generalization and noise-level-generalization tracks. Our \textcolor{accent}{\textbf{SCAT3D}} model topped all four leaderboards (preliminary and final phases of both tracks), \textbf{placing 1st overall}.
+\end{itemize}\section{Research Projects}\begin{itemize}[leftmargin=0.15in, label={}, itemsep=8pt, parsep=0pt]
+    \item
+        \textbf{Improving Online Trackers via Classical ML Feature Evolution} \hfill { Jan–Apr 2026 }
+        {\par}\textbf{\footnotesize{Ahmedabad University  -  CSE 623 (Machine Learning)}}
+        {\par}\small Improves existing online multi-object trackers by measuring feature evolution of objects over time using classical machine-learning models. Evaluated on UAV VisDrone videos. Instead of relying on appearance or ReID deep networks we extract hand-crafted classical features from tracklets. We train Random Forest and gradient-boosted classifiers to decide when a new detection belongs to an existing identity. This reduces ID switches. Plugged into a BoT-SORT-style association pipeline with Hungarian assignment and Kalman filtering. The classical stack produced steadier identity consistency and higher MOTA and IDF1 than the baseline trackers.
+    \item
+        \textbf{Small Object Detection \& Tracking for UAV Videos} \hfill { Jan–Apr 2026 }
+        {\par}\textbf{\footnotesize{Ahmedabad University  -  CSE 641 (Computer Vision)}}
+        {\par}\small Small-object detection and multi-object tracking in UAV VisDrone footage. Compares four pipelines. YOLOv8n plus BotSort is the baseline but misses small objects. YOLO11 plus BotSort improves detection but still struggles. YOLO11 plus SAHI plus BotSort helps small objects but tracking becomes unstable. YOLO11 plus SAHI plus BotSort plus Siamese ReID gives the best tracking stability with fewer ID switches. Hyperparameters tuned with Optuna Bayesian optimisation. Siamese networks trained with contrastive loss for re-identification.
+    \item
+        \textbf{SCAT3D: Spatio-Temporal Self-Supervised Denoising for 3D Calcium Imaging in Two-Photon Microscopy} \hfill { Jan–Apr 2026 }
+        {\par}\textbf{\footnotesize{Ahmedabad University  -  CSE 602 (Deep Learning)}}
+        {\par}\small SCAT3D is a self-supervised spatio-temporal denoising model for 3D calcium imaging in two-photon microscopy. It learns from noisy data alone without any ground-truth. The architecture is a U-Net built from multi-Dconv head transposed attention blocks. It handles calcium transients with structured spatial and temporal noise. Designed for real-world microscopy where clean reference images are unavailable.
+    \item
+        \textbf{Early Sepsis Detection from Electronic Health Records} \hfill { Jan–Mar 2026 }
+        {\par}\textbf{\footnotesize{Ahmedabad University  -  CSE 620 (Data Science Lab)}}
+        {\par}\small Sepsis moves fast so early warning matters. Built an ML pipeline over MIMIC-IV ICU electronic health records. Engineered time-series clinical features and handled missingness with imputation. After SMOTE balancing for class rarity tuned LightGBM and XGBoost ensembles for recall. Reached 0.921 ROC-AUC and 0.812 PR-AUC at roughly 83.6\% recall. SHAP explanations keep every alert interpretable.
+    \item
+        \textbf{LayoutLM vs. RoBERTa for Document Understanding} \hfill { Aug–Nov 2025 }
+        {\par}\textbf{\footnotesize{Ahmedabad University  -  CSE 520 (AI Lab)}}
+        {\par}\small How much does layout matter for document understanding? Benchmarked text-only RoBERTa against multimodal LayoutLMv3 on the DocILE dataset. Tasks included classification and key-information extraction. Contrasted full fine-tuning with PEFT/LoRA adapters under OCR-based pipelines. The layout-aware transformer won with 0.756 accuracy and 0.704 F1. This validates multimodality as the right default for document AI.
+    \item
+        \textbf{Reflex-Based Control \& A* Planning for a Planetary Rover} \hfill { Oct–Nov 2025 }
+        {\par}\textbf{\footnotesize{Ahmedabad University  -  CSE 521 (Artificial Intelligence)}}
+        {\par}\small For planetary exploration energy is scarcer than compute. This rover pairs reflex-based reactive control with A* path planning. Custom terrain-aware and Euclidean heuristics guide search on simulated grid worlds. Terrain-aware variants kept paths near-optimal. An energy-cost heuristic traded about 30\% more expanded nodes and runtime for routes that respect battery budgets. A study in matching search strategy to mission constraints.
+\end{itemize}\section{Engineering Projects}\begin{itemize}[leftmargin=0.15in, label={}, itemsep=8pt, parsep=0pt]
+    \item
+        \textbf{CloudShift --- A Cluster-Imbalance-Aware Scheduler for VM Live Migration} \hfill { Aug–Nov 2026 }
+        {\par}\textbf{\footnotesize{Ahmedabad University  -  CSE 606 (Cloud and Large Scale Computing)}}
+        {\par}\small Adaptive live VM migration scheduler for multi-node OpenStack clusters. Uses Prometheus monitoring and Placement-based resource analysis. Automates intelligent workload migration across compute nodes. Includes a cluster imbalance-aware live migration scheduler. HA multi-node Ansible testbed with 8-node Kolla-Ansible deployment. Features live migration scheduling, billing dashboards, and GlusterFS storage.
+    \item
+        \textbf{Habbitly --- Personal Productivity Analyzer with Propositional Logic} \hfill { Aug–Dec 2025 }
+        {\par}\textbf{\footnotesize{Ahmedabad University  -  CSE 601 (Computational Thinking)}}
+        {\par}\small Habit-tracking and productivity-analysis app. Evaluates daily activities against user-defined logical rules. Uses propositional logic and truth tables. Generates truth tables for each rule. Evaluates daily logs against those rules. Visualizes consistency of each activity and rule satisfaction. Full-stack Next.js plus Django REST app. Includes a Python logic engine for normalization, tokenization, and rule evaluation. Exposes decomposition, abstraction, and algorithm design as first-class concepts in the UI.
+    \item
+        \textbf{React Headless Token Auth} \hfill {  }
+        
+        {\par}\small Open-source contribution to a headless React authentication library. Token expiration was breaking sessions silently. Fixed the expiry handling with setTimeout and an expiration context. Improved the developer experience with new hooks, contexts, and Axios request interceptors. All work went upstream through reviewed pull requests.
+    \item
+        \textbf{Django Dynamic Models} \hfill {  }
+        
+        {\par}\small Contribution to django-dynamic-models. This library creates Django models at runtime instead of in source code. Useful for metadata-driven systems like our archival platform. Resolved long-standing stability bugs around dynamic model registration. Closed five issues. Landed three accepted pull requests. Rewrote the contributor documentation.
+    \item
+        \textbf{Django DB File Storage} \hfill {  }
+        
+        {\par}\small Fork-and-patch of django-db-file-storage. Stores uploaded files in the database rather than on the filesystem. Migrated the codebase to Django 4.x. Fixed NameException crashes caused by Windows path-separator logic. Patch submitted upstream and publicly credited by the Berlin Institute of Health.
+    \item
+        \textbf{SPAPAS --- Student Prediction and Performance Analysis System} \hfill {  }
+        {\par}\textbf{\footnotesize{Government Polytechnic Ahmedabad}}
+        {\par}\small A Django-based system using linear and logistic regression to predict student performance. Visualizes insights through dashboards for data-driven academic evaluation. Built during internship at Government Polytechnic Ahmedabad. Covers purchase orders, sales orders, and transport movements. Includes spreadsheet bulk-upload and user management for administrators.
+\end{itemize}\section{Work Experience}\begin{itemize}[leftmargin=0.15in, label={}, itemsep=8pt, parsep=0pt]
+    \item {\large{\textbf{Tirth Infotech}}} \hfill \textit{\small{Ahmedabad, Gujarat, India}}
+    \begin{itemize}[leftmargin=0.15in, label={}, itemsep=6pt, parsep=0pt, topsep=0pt]    \end{itemize}
+    \item {\large{\textbf{Tirth Infotech}}} \hfill \textit{\small{Ahmedabad, Gujarat, India}}
+    \begin{itemize}[leftmargin=0.15in, label={}, itemsep=6pt, parsep=0pt, topsep=0pt]    \end{itemize}
+    \item {\large{\textbf{Tirth Infotech}}} \hfill \textit{\small{Ahmedabad, Gujarat, India}}
+    \begin{itemize}[leftmargin=0.15in, label={}, itemsep=6pt, parsep=0pt, topsep=0pt]    \end{itemize}
+    \item {\large{\textbf{Tirth Infotech}}} \hfill \textit{\small{Ahmedabad, Gujarat, India}}
+    \begin{itemize}[leftmargin=0.15in, label={}, itemsep=6pt, parsep=0pt, topsep=0pt]    \end{itemize}
+    \item {\large{\textbf{Tirth Infotech}}} \hfill \textit{\small{Ahmedabad, Gujarat, India}}
+    \begin{itemize}[leftmargin=0.15in, label={}, itemsep=6pt, parsep=0pt, topsep=0pt]    \end{itemize}
+    \item {\large{\textbf{Tirth Infotech}}} \hfill \textit{\small{Ahmedabad, Gujarat, India}}
+    \begin{itemize}[leftmargin=0.15in, label={}, itemsep=6pt, parsep=0pt, topsep=0pt]    \end{itemize}
+    \item {\large{\textbf{Tirth Infotech}}} \hfill \textit{\small{Ahmedabad, Gujarat, India}}
+    \begin{itemize}[leftmargin=0.15in, label={}, itemsep=6pt, parsep=0pt, topsep=0pt]    \end{itemize}
+\end{itemize}\section{Skills}\begin{itemize}[leftmargin=0.15in, label={}, itemsep=4pt, parsep=0pt]
+    \item \textbf{Languages}{: Python, C/C++, C\#, VB.NET, JavaScript, SQL, HTML/CSS, TypeScript, Kotlin, Java, Bash / Shell, YAML }
+    \item \textbf{ML / Deep Learning \& Computer Vision}{: TensorFlow/Keras, PyTorch, Scikit-Learn, Hugging Face Transformers, Ultralytics YOLO, SAHI (tiling inference), OpenCV, Noise2Noise / Noise2Void, Pandas, NumPy, Matplotlib, Seaborn, Optuna, SHAP, SciPy, ONNX, ONNX Runtime, CUDA, pynvml }
+    \item \textbf{Web \& Backend Frameworks}{: Django, Django REST Framework, Next.js, React.js, jQuery, .NET Framework, Tailwind CSS, Handlebars, js-yaml, shadcn/ui, SimpleJWT, React Native, Expo, PostCSS, ESLint, Jinja, DataTables.js, Chart.js }
+    \item \textbf{Databases \& Messaging}{: PostgreSQL, MySQL, MS SQL Server, MongoDB, Redis, RabbitMQ, psycopg2 }
+    \item \textbf{Mobile \& Android}{: Android, CameraX, ML Kit, LiteRT, React Native SVG }
+    \item \textbf{DevOps \& Servers}{: AWS (Elastic Services, RDS, SageMaker, LightSail), Docker, Nginx, Apache httpd / mod\_wsgi, Cron / Celery, Prometheus / Grafana, GitHub Actions, OpenStack, Ansible, Kolla, Qt }
+    \item \textbf{Techniques}{: PEFT / LoRA fine-tuning, Multi-object tracking (BoT-SORT, Kalman), Classical descriptors (SIFT, HoG, LBP), Feature engineering \& SMOTE, Full-text search (TsVector), REST API design, T-SQL stored procedures }
+    \item \textbf{Tools \& Platforms}{: Git / GitHub / Gitea, GitHub Pages, LaTeX, JupyterLab, Power BI, Postman / Insomnia, Figma, Crystal Reports, Ubuntu / RHEL / Windows Server }
+\end{itemize}\end{document}

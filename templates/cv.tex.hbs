@@ -23,6 +23,7 @@
 \usepackage{xcolor}
 
 \definecolor{accent}{HTML}{1772D0}
+\definecolor{secondary}{HTML}{008C85}
 
 \pagestyle{fancy}
 \fancyhf{}
@@ -68,104 +69,69 @@
     \vspace{1pt}
     {{tex header.phone}} $|$ {{tex header.email}} \par
     {\footnotesize
-        \href{ {{~tex site.url~}} }{\underline{ {{~tex site.url~}} }} $|$
+        \href{ {{~tex site.url~}} }{\underline{ {{~tex (cleanURL site.url)~}} }} $|$
         {{#each header.links}}
         \href{ {{~tex this.url~}} }{\underline{ {{~tex (cleanURL this.url)~}} }}{{#unless @last}} $|$ {{/unless}}
         {{/each}}
     } \par
 
-    \vspace{5pt}
-    \textnormal{ {{tex site.meta_description}} }
+    \vspace{4pt}
+    \textnormal{ {{~tex site.meta_description~}} }
 \end{center}
 
 {{#each cvBlocks}}
-\section{ {{tex this.title}} }
-\begin{itemize}[leftmargin=0.15in, label={}]
-{{#if (eq this.type "education")}}
+\section{ {{~tex this.title~}} }
+{{~#if (eq this.type "education")~}}
+\begin{itemize}[leftmargin=0.15in, label={}, itemsep=8pt, parsep=0pt]
 {{#each this.entries}}
-  \item
-    \textbf{ {{tex institution}} }{{#if org}} ({{tex org}}){{/if}} | {{tex dates}} \hfill \textbf{ {{tex grade}} }
-    \par \textbf{ {{tex degree}} }
-    {{#if detail}}\par \hspace{0.25in}\textit{\small {{tex detail}} }{{/if}}
-    {{#if courses}}\par \hspace{0.25in}\textit{\small Coursework: {{tex courses}} }{{/if}}
-    \vspace{4pt}
+    \item
+        \textbf{ {{~tex institution~}} }~$|$~{{~tex dates~}} \hfill \textbf{\textcolor{accent}{ {{~tex grade~}} }}
+        {\par}\textbf{\textcolor{secondary}{ {{~tex degree~}} }}
+        {\small
+            {{#if detail}}{\par}\textbf{ {{~tex detail~}} }{{/if}}
+            {{#if courses}}{\par}\textbf{Coursework:} \textit{ {{~tex courses~}} }{{/if}}
+        }
 {{/each}}
-{{/if}}
-{{#if (eq this.type "publications")}}
-{{#each this.entries}}
-  \item
-    \textbf{ {{tex title}} } \hfill {{tex date}}
-    \par \hspace{0.25in}\textit{\small {{tex venue}} }
-    {{#if description}}
-      \par \hspace{0.25in}\small {{texBold description}}
-    {{/if}}
-    \vspace{2pt}
-{{/each}}
-{{/if}}
-{{#if (eq this.type "research")}}
-{{#each this.entries}}
-  \item
-    \textbf{ {{tex title}} } \hfill {{tex dates}}
-    \par \hspace{0.25in}\textit{\small {{tex org}} }
-    {{#if description}}
-      \par \hspace{0.25in}\small {{texBold description}}
-    {{/if}}
-    \vspace{2pt}
-{{/each}}
-{{/if}}
-{{#if (eq this.type "engineering")}}
-{{#each this.entries}}
-  \item
-    \textbf{ {{tex title}} }{{#if org}} \textit{\small {{tex org}} }{{/if}}{{#if dates}} \hfill {{tex dates}}{{/if}}
-    {{#if description}}
-      \par \hspace{0.25in}\small {{texBold description}}
-    {{/if}}
-    \vspace{2pt}
-{{/each}}
-{{/if}}
-{{#if (eq this.type "experience")}}
-{{#each this.entries}}
-  {{#if companyHeader}}
-    \resumeSubheading
-      { {{tex org}} }{ }
-      { {{tex location}} }{ }
-  {{/if}}
-  \resumeSubSubheading
-    { {{tex role}} }{ {{tex dates_label}} }
-  {{#if context}}
-    \par \hspace{0.25in}\textit{\small {{texBold context}} }
-  {{/if}}
-  {{#if descriptionIsArray}}
-    \resumeItemListStart
-    {{#each descriptionItems}}
-      \resumeItem{ {{{this}}} }
-    {{/each}}
-    \resumeItemListEnd
-  {{else}}
-    {{#if description}}
-      \resumeItemListStart
-      \resumeItem{ {{texBold description}} }
-      \resumeItemListEnd
-    {{/if}}
-  {{/if}}
-{{/each}}
-{{/if}}
-{{#if (eq this.type "skills")}}
-  \item \small
-{{#each this.entries}}
-    \textbf{ {{tex category}} }{: {{{itemsTex}}} } \\
-{{/each}}
-{{/if}}
-{{#if (eq this.type "certifications")}}
-{{#each this.entries}}
-  \item
-    \textbf{ {{tex title}} } \hfill {{tex dateLabel}}
-    \par \hspace{0.25in}\textit{\small {{tex issuer}} }
-    \vspace{-2pt}
-{{/each}}
-{{/if}}
 \end{itemize}
+{{~/if~}}
+
+{{~#if (or (eq this.type "publications") (eq this.type "research") (eq this.type "engineering"))~}}
+\begin{itemize}[leftmargin=0.15in, label={}, itemsep=8pt, parsep=0pt]
+{{#each this.entries}}
+    \item
+        \textbf{ {{~tex title~}} } \hfill { {{#if date_label}}{{~tex date_label~}}{{/if}} }
+        {{#if org}}{\par}\textbf{\footnotesize{ {{~tex org~}} }}{{/if}}
+        {{#if description}}{\par}\small {{texBold description}}{{/if}}
+{{/each}}
+\end{itemize}
+{{~/if~}}
+
+{{~#if (eq this.type "experience")~}}
+\begin{itemize}[leftmargin=0.15in, label={}, itemsep=8pt, parsep=0pt]
+{{#each this.entries}}
+    \item {\large{\textbf{ {{~tex org~}} }}} \hfill \textit{\small{ {{~tex location~}} }}
+    \begin{itemize}[leftmargin=0.15in, label={}, itemsep=6pt, parsep=0pt, topsep=0pt]
+    {{~#each roles}}
+        \item \textbf{ {{~tex role~}} } \hfill \textbf{ {{~tex date_label~}} }
+        {{#if context}}\par\textit{ {{~texBold context~}} }{{/if}}
+        \begin{itemize}[leftmargin=0.25in, label=\textendash, itemsep=0pt, parsep=0pt, topsep=0pt]
+        {{~#each description}}
+            \item {{texBold this}}
+        {{/each}}
+        \end{itemize}
+    {{/each}}
+    \end{itemize}
+{{/each}}
+\end{itemize}
+{{~/if~}}
+
+{{~#if (eq this.type "skills")~}}
+\begin{itemize}[leftmargin=0.15in, label={}, itemsep=4pt, parsep=0pt]
+{{#each this.entries}}
+    \item \textbf{ {{~tex category~}} }{: {{{itemsTex}}} }
+{{/each}}
+\end{itemize}
+{{~/if~}}
 
 {{/each}}
-
 \end{document}

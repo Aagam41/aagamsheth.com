@@ -16,7 +16,7 @@
 - title: "CloudShift — A Cluster-Imbalance-Aware Scheduler for VM Live Migration"
   description: "Adaptive live VM migration scheduler for multi-node OpenStack clusters. Uses Prometheus monitoring and Placement-based resource analysis. Automates intelligent workload migration across compute nodes. Includes a cluster imbalance-aware live migration scheduler. HA multi-node Ansible testbed with 8-node Kolla-Ansible deployment. Features live migration scheduling, billing dashboards, and GlusterFS storage."
   org: "Ahmedabad University · CSE 606 (Cloud and Large Scale Computing)"
-  dates: "Aug–Nov 2026"
+  date_label: "Aug–Nov 2026"
   links:
     - label: "code"
       url: "https://github.com/Aagam41/CloudShift"
@@ -26,7 +26,7 @@
 - title: "Habbitly — Personal Productivity Analyzer with Propositional Logic"
   description: "Habit-tracking and productivity-analysis app. Evaluates daily activities against user-defined logical rules. Uses propositional logic and truth tables. Generates truth tables for each rule. Evaluates daily logs against those rules. Visualizes consistency of each activity and rule satisfaction. Full-stack Next.js plus Django REST app. Includes a Python logic engine for normalization, tokenization, and rule evaluation. Exposes decomposition, abstraction, and algorithm design as first-class concepts in the UI."
   org: "Ahmedabad University · CSE 601 (Computational Thinking)"
-  dates: "Aug–Dec 2025"
+  date_label: "Aug–Dec 2025"
   link: "https://github.com/Aagam41/CT_2025_Habbitly"
 
 - title: "React Headless Token Auth"

@@ -5,7 +5,7 @@
 #   title     : paper title
 #   authors   : list of author names. Put "**Your Name**" in bold via markdown-style **
 #               to highlight yourself (rendered automatically as bold).
-#   venue     : e.g. "CVPR 2025 (Oral)"
+#   org     : e.g. "CVPR 2025 (Oral)"
 #   description: optional one-to-two-sentence summary, rendered between the
 #               authors and the venue line
 #   image     : teaser image path (every publication row shows a thumbnail;
@@ -15,6 +15,7 @@
 # =============================================================================
 
 - date: "2026-09-01"
+  date_label: "Sep 2026"
   title: "Label-Efficient Sclera Segmentation with Foundation Models: SSBC 2026"
   authors:
     - "M. Vitek"
@@ -47,8 +48,8 @@
     - "U. Pal"
     - "P. Peer"
     - "V. Štruc"
-  description: "Summary of the SSBC 2026 competition at IJCB, a sclera segmentation benchmark with two tracks — fully supervised foundation-model adaptation on annotated data (Track 1), and label-efficient learning restricted to unlabelled imagery (Track 2). We (Ahmedabad University) participated with two models: **VLS-SegNet** (ranked 4th in Track 1, F1 0.813, Precision 0.782, Recall 0.880, IoU 0.707) and **U2Net-SSL** (ranked 5th in Track 2, F1 0.668, Precision 0.701, Recall 0.722, IoU 0.546)."
-  venue: "IEEE International Joint Conference on Biometrics (IJCB) 2026 — Sclera Segmentation Benchmarking Competition (SSBC)"
+  description: "Summary of the SSBC 2026 competition at IJCB, a sclera segmentation benchmark with two tracks — fully supervised foundation-model adaptation on annotated data (Track 1), and label-efficient learning restricted to unlabelled imagery (Track 2). We (Ahmedabad University) participated with two models: ==VLS-SegNet== (**ranked 4th in Track 1, F1 0.813, Precision 0.782, Recall 0.880, IoU 0.707**) and ==U2Net-SSL== (**ranked 5th in Track 2, F1 0.668, Precision 0.701, Recall 0.722, IoU 0.546**)."
+  org: "IEEE International Joint Conference on Biometrics (IJCB) 2026 — Sclera Segmentation Benchmarking Competition (SSBC)"
   links:
     - label: "paper"
       url: "https://lmi.fe.uni-lj.si/wp-content/uploads/2026/09/IJCB_SSBC_2026.pdf"
@@ -58,6 +59,7 @@
   template: "detailed"
 
 - date: "2026-06-01"
+  date_label: "Jun 2026"
   title: "AI4Life Open Calls and Public Challenges: why, how, and what we have learned."
   authors:
     - "V. Galinova"
@@ -92,8 +94,8 @@
     - "W. Ouyang"
     - "F. Jug"
     - "J. Deschamps"
-  description: "Participated in the AI4Life Calcium Imaging Denoising Challenge (CIDC 2025), which drew 58 registrants and 43 successful submissions across content-generalization and noise-level-generalization tracks. Our **Restormer3D** model topped all four leaderboards (preliminary and final phases of both tracks), placing 1st overall."
-  venue: "Preprint, 2026"
+  description: "Participated in the AI4Life Calcium Imaging Denoising Challenge (CIDC 2025), which drew 58 registrants and 43 successful submissions across content-generalization and noise-level-generalization tracks. Our ==SCAT3D== model topped all four leaderboards (preliminary and final phases of both tracks), **placing 1st overall**."
+  org: "Preprint, 2026"
   links:
     - label: "bioRxiv"
       url: "https://www.biorxiv.org/content/10.64898/2026.07.21.739486v2"

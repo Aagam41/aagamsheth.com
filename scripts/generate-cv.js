@@ -134,6 +134,10 @@ Handlebars.registerHelper("cleanURL", function (url) {
 
   return new Handlebars.SafeString(cleaned);
 });
+Handlebars.registerHelper("or", function (...args) {
+  args.pop(); // Remove Handlebars options argument
+  return args.some(Boolean);
+});
 
 // Map site section id -> CV block type
 const CV_SECTION_MAP = {

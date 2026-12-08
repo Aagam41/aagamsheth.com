@@ -5,7 +5,7 @@
 #   title       : project name
 #   description : one or two sentences
 #   org         : optional institute / company line
-#   dates       : optional engagement dates — rendered with org as "org · dates"
+#   date_label       : optional engagement dates — rendered with org as "org · dates"
 #   authors     : optional author list; **bold** marks yourself
 #   links       : optional list of { label, url } — rendered as bracketed
 #                 [label] links (GitHub, Paper, Video, …). Single `link`
@@ -21,7 +21,7 @@
 - title: "Improving Online Trackers via Classical ML Feature Evolution"
   description: "Improves existing online multi-object trackers by measuring feature evolution of objects over time using classical machine-learning models. Evaluated on UAV VisDrone videos. Instead of relying on appearance or ReID deep networks we extract hand-crafted classical features from tracklets. We train Random Forest and gradient-boosted classifiers to decide when a new detection belongs to an existing identity. This reduces ID switches. Plugged into a BoT-SORT-style association pipeline with Hungarian assignment and Kalman filtering. The classical stack produced steadier identity consistency and higher MOTA and IDF1 than the baseline trackers."
   org: "Ahmedabad University · CSE 623 (Machine Learning)"
-  dates: "Jan–Apr 2026"
+  date_label: "Jan–Apr 2026"
   links:
     - label: "code"
       url: "https://github.com/Aagam41/ML_2026_5_Epochalypse"
@@ -33,7 +33,7 @@
 - title: "Small Object Detection & Tracking for UAV Videos"
   description: "Small-object detection and multi-object tracking in UAV VisDrone footage. Compares four pipelines. YOLOv8n plus BotSort is the baseline but misses small objects. YOLO11 plus BotSort improves detection but still struggles. YOLO11 plus SAHI plus BotSort helps small objects but tracking becomes unstable. YOLO11 plus SAHI plus BotSort plus Siamese ReID gives the best tracking stability with fewer ID switches. Hyperparameters tuned with Optuna Bayesian optimisation. Siamese networks trained with contrastive loss for re-identification."
   org: "Ahmedabad University · CSE 641 (Computer Vision)"
-  dates: "Jan–Apr 2026"
+  date_label: "Jan–Apr 2026"
   links:
     - label: "code"
       url: "https://github.com/Aagam41/CV_2026_7_TheConvolutioners"
@@ -45,7 +45,7 @@
 - title: "SCAT3D: Spatio-Temporal Self-Supervised Denoising for 3D Calcium Imaging in Two-Photon Microscopy"
   description: "SCAT3D is a self-supervised spatio-temporal denoising model for 3D calcium imaging in two-photon microscopy. It learns from noisy data alone without any ground-truth. The architecture is a U-Net built from multi-Dconv head transposed attention blocks. It handles calcium transients with structured spatial and temporal noise. Designed for real-world microscopy where clean reference images are unavailable."
   org: "Ahmedabad University · CSE 602 (Deep Learning)"
-  dates: "Jan–Apr 2026"
+  date_label: "Jan–Apr 2026"
   links:
     - label: "code"
       url: "https://github.com/Aagam41/SCAT3D"
@@ -55,7 +55,7 @@
 - title: "Early Sepsis Detection from Electronic Health Records"
   description: "Sepsis moves fast so early warning matters. Built an ML pipeline over MIMIC-IV ICU electronic health records. Engineered time-series clinical features and handled missingness with imputation. After SMOTE balancing for class rarity tuned LightGBM and XGBoost ensembles for recall. Reached 0.921 ROC-AUC and 0.812 PR-AUC at roughly 83.6% recall. SHAP explanations keep every alert interpretable."
   org: "Ahmedabad University · CSE 620 (Data Science Lab)"
-  dates: "Jan–Mar 2026"
+  date_label: "Jan–Mar 2026"
   links:
     - label: "code"
       url: "https://github.com/Aagam41/DSL_2026_EarlySepsisDetection"
@@ -65,13 +65,13 @@
 - title: "LayoutLM vs. RoBERTa for Document Understanding"
   description: "How much does layout matter for document understanding? Benchmarked text-only RoBERTa against multimodal LayoutLMv3 on the DocILE dataset. Tasks included classification and key-information extraction. Contrasted full fine-tuning with PEFT/LoRA adapters under OCR-based pipelines. The layout-aware transformer won with 0.756 accuracy and 0.704 F1. This validates multimodality as the right default for document AI."
   org: "Ahmedabad University · CSE 520 (AI Lab)"
-  dates: "Aug–Nov 2025"
+  date_label: "Aug–Nov 2025"
   template: "detailed"
 
 - title: "Reflex-Based Control & A* Planning for a Planetary Rover"
   description: "For planetary exploration energy is scarcer than compute. This rover pairs reflex-based reactive control with A* path planning. Custom terrain-aware and Euclidean heuristics guide search on simulated grid worlds. Terrain-aware variants kept paths near-optimal. An energy-cost heuristic traded about 30% more expanded nodes and runtime for routes that respect battery budgets. A study in matching search strategy to mission constraints."
   org: "Ahmedabad University · CSE 521 (Artificial Intelligence)"
-  dates: "Oct–Nov 2025"
+  date_label: "Oct–Nov 2025"
   links:
     - label: "code"
       url: "https://github.com/Aagam41/AI_2025_RoverPathFinding"
