@@ -151,6 +151,16 @@ function generate() {
     if (!sec || sec.enabled === false) return null;
     let entries = readYaml(sec.content_file);
     if (!Array.isArray(entries)) return null;
+    // Flatten org-rooted experience entries (org -> roles[]) into flat role entries
+    if (entries.length > 0 && entries[0].roles) {
+      const flat = [];
+      for (const org of entries) {
+        for (const role of (org.roles || [])) {
+          flat.push({ ...role, org: org.org, org_url: org.org_url, logo: org.logo });
+        }
+      }
+      entries = flat;
+    }
     entries = entries.filter((e) => e.cv !== false);
     return { id: sec.id, title: sec.title, entries: entries.map(prepEntry) };
   }

@@ -255,6 +255,17 @@ function build() {
       throw new Error(`${section.content_file} must contain a YAML list ("- ..." entries).`);
     }
 
+    // Flatten org-rooted experience entries (org -> roles[]) into flat role entries
+    if (entries.length > 0 && entries[0].roles) {
+      const flat = [];
+      for (const org of entries) {
+        for (const role of (org.roles || [])) {
+          flat.push({ ...role, org: org.org, org_url: org.org_url, logo: org.logo });
+        }
+      }
+      entries = flat;
+    }
+
     entries = sortEntries(entries, section.sort);
 
     // Group consecutive entries sharing an org under one company header

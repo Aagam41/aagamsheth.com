@@ -1,135 +1,101 @@
 # =============================================================================
-# EXPERIENCE — grouped LinkedIn-style: one header per company (org), then
-# roles beneath it. The first entry of each org renders the logo + name;
-# `context` optionally names the client/project for that role.
-# Fields:
-#   date        : YYYY-MM-DD — kept for reference, not used while sort is "manual"
-#   dates_label : human-readable range, e.g. "2026 - Present"
-#   role        : job title
-#   org         : company — consecutive entries with the same org are grouped
-#                 under a single header
-#   context     : optional client / project line under the role title
-#   logo        : path shown next to the company header
-#   description : list of bullet points (each a string, markdown supported)
-#   template    : optional template override
+# EXPERIENCE — grouped by organization (org is the root).
+# Each org has a list of roles. Fields per role are the same as before.
 # =============================================================================
 
-- date: "2026-01-01"
-  dates_label: "2026 - Present"
-  role: "Principal Engineer"
-  org: "Tirth Infotech"
-  org_url: "https://tirthinfotech.com"
-  context: "Technology strategy & delivery leadership"
-  logo: "assets/img/logo-tirth-infotech.png"
-  description:
-    - "Own the ==technical direction== of every Tirth Infotech engagement end to end."
-    - From bid-stage architecture and estimation through security reviews, deployment sign-off, and post-launch support.
-    - Choose stacks per project constraint rather than fashion.
-    - "Hands-on across the ==whole stack==: I design, build, and ship the systems myself."
-    - I review critical diffs personally and step into thorny performance or security problems directly.
-  template: "default"
-
-- date: "2023-01-01"
-  dates_label: "Jan 2023 - Aug 2025"
-  role: "Systems Architect & Full Stack Developer"
-  org: "Tirth Infotech"
-  org_url: "https://tirthinfotech.com"
-  context: "Archives Portal — Gujarat State Archives & Food and Drugs Control Administration"
-  logo: "assets/img/logo-tirth-infotech.png"
-  description:
-    - Deployed the platform at the ==Gujarat State Data Centre (GSDC)== using both shared and dedicated server infrastructure.
-    - "Configured a **three-server DMZ architecture**, with dedicated servers for the *web application, PostgreSQL, and MongoDB*."
-    - "Successfully ==passed two security audits== conducted by a **CERT-In empanelled company** for deployment on GSDC infrastructure."
-    - "Developed **RESTful APIs** using **Django** and **Django REST Framework (DRF)** to store and retrieve archival documents."
-    - "Integrated a **React.js frontend** for efficient and smooth interactive client elements."
-    - "Scripted complex **SQL queries, procedures, views, functions, and dynamic data models** for querying PostgreSQL."
-    - "Initialized a **Gujarati dictionary** for *full-text search capabilities* using PostgreSQL **TsVector lexemes**."
-    - Site can cater to any sort of metadata and dynamically create ==admin pages and views== without code changes.
-    - "Developed an API endpoint supporting **HTTP Ranged Requests (RFC 7233)** for efficient large-document downloads."
-    - "Optimized performance through **hash-table-based caching** of frequently accessed client and server functions."
-    - "Implemented a **dynamically generated, segregated search panel** supporting complex search conditions based on available metadata."
-  template: "default"
-
-- date: "2024-07-01"
-  dates_label: "Jul 2024 - Mar 2025"
-  role: "Full Stack Developer"
-  org: "Tirth Infotech"
-  org_url: "https://tirthinfotech.com"
-  context: "SahajPranali — Collector Office, Buldhana (Government of Maharashtra)"
-  logo: "assets/img/logo-tirth-infotech.png"
-  description:
-    - "Built ==SahajPranali== for the Collector Office in Buldhana, digitising land-revenue records: 7/12 extracts, mutation entries, land-acquisition files, and registers."
-    - Search by district, taluka, village, and case number.
-    - "Designed a secure dual-login model: ==OTP verification== for citizens alongside **role-based access** for officials."
-    - Added watermarking and audit logging on every document view and download.
-    - Paid online downloads cut office visits and physical record handling.
-    - Sped up citizen services while preserving the legacy archive.
-  links:
-    - label: "website"
-      url: "https://sahajpranali.safevaults.in/"
-  template: "default"
-
-- date: "2022-05-01"
-  dates_label: "May 2022"
-  role: "Developer"
-  org: "Tirth Infotech"
-  org_url: "https://tirthinfotech.com"
-  context: "Document Retrieval Portal — GSHSEB"
-  logo: "assets/img/logo-tirth-infotech.png"
-  description:
-    - "Shipped in ==weeks, not months==."
-    - A Karobari document retrieval portal for GSHSEB.
-    - "Built on a **static-generation model** chosen after analysing how often the client's metadata actually changed (rarely)."
-    - "Static pages plus an **AJAX search-suggestion panel** beat a heavier dynamic stack on ==cost, speed, and reliability==."
-    - "Deployed **solo-instance** on AWS LightSail with Django and PostgreSQL."
-  template: "default"
-
-- date: "2022-03-01"
-  dates_label: "Mar 2022 - Present"
-  role: "Developer"
-  org: "Tirth Infotech"
-  org_url: "https://tirthinfotech.com"
-  context: "Objection Raising System — State Recruitment Boards"
-  logo: "assets/img/logo-tirth-infotech.png"
-  description:
-    - Recruitment exams attract objections by the thousand. This platform is where candidates file them and boards resolve them.
-    - Developed the Django + MS SQL Server system deployed on AWS behind Apache Httpd and mod_wsgi.
-    - Profiling showed a cryptographic hash burning CPU on every request.
-    - "Replaced it with a custom **XOR integrity check**. Roughly ==70% CPU saved== across all eight cores."
-    - "Headroom for about ==5,000 requests per minute== on a single instance."
-    - "Hot queries moved to **Transact-SQL stored procedures**."
-    - "Django hardened for thread safety under **Apache MPM Prefork** (10 processes x 100 threads)."
-    - Still maintain the system today.
-  links:
-    - label: "website"
-      url: "https://gpsc.safevaults.in/login/"
-  template: "default"
-
-- date: "2021-12-01"
-  dates_label: "Dec 2021 - Aug 2022"
-  role: "Developer"
-  org: "Tirth Infotech"
-  org_url: "https://tirthinfotech.com"
-  context: "Stock Management System — GSHSEB"
-  logo: "assets/img/logo-tirth-infotech.png"
-  description:
-    - Custom stock management and tracking for GSHSEB.
-    - Covers purchase orders, sales orders, and internal and external transport movements across warehouses.
-    - "Designed an ==ACID-compliant schema== that kept accounting modules consistent."
-    - "Built ==more than ten reports== shaped around how each office actually works."
-    - "Gave administrators **spreadsheet bulk-upload** plus user management."
-    - "**Django + PostgreSQL** on AWS LightSail behind Apache."
-  links:
-    - label: "website"
-      url: "https://gseb.safevaults.in/"
-  template: "default"
-
-- date: "2018-06-01"
-  dates_label: "Jun 2018 - Aug 2021"
-  role: "Intern & Junior Developer"
-  org: "Tirth Infotech"
+- org: "Tirth Infotech"
   org_url: "https://tirthinfotech.com"
   logo: "assets/img/logo-tirth-infotech.png"
-  description:
-    - "Where it all started: five summers and part-time years maintaining **VB.NET** and **C#** WinForms applications for real clients with real deadlines. Customised over ==fifty Crystal Reports== to match exactly what each office wanted on paper, travelled to client sites for on-premise deployments and support, and learned early the discipline of shipping software other people depend on."
-  template: "default"
+  roles:
+    - date: "2026-01-01"
+      dates_label: "2026 - Present"
+      role: "Principal Engineer"
+      context: "Technology strategy & delivery leadership"
+      description:
+        - Own the ==technical direction== of every Tirth Infotech engagement end to end.
+        - From bid-stage architecture and estimation through security reviews, deployment sign-off, and post-launch support.
+        - Choose stacks per project constraint rather than fashion.
+        - "Hands-on across the ==whole stack==: I design, build, and ship the systems myself."
+        - I review critical diffs personally and step into thorny performance or security problems directly.
+      template: "default"
+    - date: "2023-01-01"
+      dates_label: "Jan 2023 - Aug 2025"
+      role: "Systems Architect & Full Stack Developer"
+      context: "Archives Portal — Gujarat State Archives & Food and Drugs Control Administration"
+      description:
+        - Deployed the platform at the ==Gujarat State Data Centre (GSDC)== using both shared and dedicated server infrastructure.
+        - "Configured a **three-server DMZ architecture**, with dedicated servers for the *web application, PostgreSQL, and MongoDB*."
+        - "Successfully ==passed two security audits== conducted by a **CERT-In empanelled company** for deployment on GSDC infrastructure."
+        - "Developed **RESTful APIs** using **Django** and **Django REST Framework (DRF)** to store and retrieve archival documents."
+        - "Integrated a **React.js frontend** for efficient and smooth interactive client elements."
+        - "Scripted complex **SQL queries, procedures, views, functions, and dynamic data models** for querying PostgreSQL."
+        - "Initialized a **Gujarati dictionary** for *full-text search capabilities* using PostgreSQL **TsVector lexemes**."
+        - Site can cater to any sort of metadata and dynamically create ==admin pages and views== without code changes.
+        - "Developed an API endpoint supporting **HTTP Ranged Requests (RFC 7233)** for efficient large-document downloads."
+        - "Optimized performance through **hash-table-based caching** of frequently accessed client and server functions."
+        - "Implemented a **dynamically generated, segregated search panel** supporting complex search conditions based on available metadata."
+      template: "default"
+    - date: "2024-07-01"
+      dates_label: "Jul 2024 - Mar 2025"
+      role: "Full Stack Developer"
+      context: "SahajPranali — Collector Office, Buldhana (Government of Maharashtra)"
+      description:
+        - "Built ==SahajPranali== for the Collector Office in Buldhana, digitising land-revenue records: 7/12 extracts, mutation entries, land-acquisition files, and registers."
+        - Search by district, taluka, village, and case number.
+        - "Designed a secure dual-login model: ==OTP verification== for citizens alongside **role-based access** for officials."
+        - Added watermarking and audit logging on every document view and download.
+        - Paid online downloads cut office visits and physical record handling.
+        - Sped up citizen services while preserving the legacy archive.
+      links:
+        - label: "website"
+          url: "https://sahajpranali.safevaults.in/"
+      template: "default"
+    - date: "2022-05-01"
+      dates_label: "May 2022"
+      role: "Developer"
+      context: "Document Retrieval Portal — GSHSEB"
+      description:
+        - Shipped in ==weeks, not months==.
+        - A Karobari document retrieval portal for GSHSEB.
+        - "Built on a **static-generation model** chosen after analysing how often the client's metadata actually changed (rarely)."
+        - "Static pages plus an **AJAX search-suggestion panel** beat a heavier dynamic stack on ==cost, speed, and reliability==."
+        - "Deployed **solo-instance** on AWS LightSail with Django and PostgreSQL."
+      template: "default"
+    - date: "2022-03-01"
+      dates_label: "Mar 2022 - Present"
+      role: "Developer"
+      context: "Objection Raising System — State Recruitment Boards"
+      description:
+        - Recruitment exams attract objections by the thousand. This platform is where candidates file them and boards resolve them.
+        - Developed the Django + MS SQL Server system deployed on AWS behind Apache Httpd and mod_wsgi.
+        - Profiling showed a cryptographic hash burning CPU on every request.
+        - "Replaced it with a custom **XOR integrity check**. Roughly ==70% CPU saved== across all eight cores."
+        - Headroom for about ==5,000 requests per minute== on a single instance.
+        - "Hot queries moved to **Transact-SQL stored procedures**."
+        - "Django hardened for thread safety under **Apache MPM Prefork** (10 processes x 100 threads)."
+        - Still maintain the system today.
+      links:
+        - label: "website"
+          url: "https://gpsc.safevaults.in/login/"
+      template: "default"
+    - date: "2021-12-01"
+      dates_label: "Dec 2021 - Aug 2022"
+      role: "Developer"
+      context: "Stock Management System — GSHSEB"
+      description:
+        - Custom stock management and tracking for GSHSEB.
+        - Covers purchase orders, sales orders, and internal and external transport movements across warehouses.
+        - Designed an ==ACID-compliant schema== that kept accounting modules consistent.
+        - Built ==more than ten reports== shaped around how each office actually works.
+        - "Gave administrators **spreadsheet bulk-upload** plus user management."
+        - "**Django + PostgreSQL** on AWS LightSail behind Apache."
+      links:
+        - label: "website"
+          url: "https://gseb.safevaults.in/"
+      template: "default"
+    - date: "2018-06-01"
+      dates_label: "Jun 2018 - Aug 2021"
+      role: "Intern & Junior Developer"
+      description:
+        - "Where it all started: five summers and part-time years maintaining **VB.NET** and **C#** WinForms applications for real clients with real deadlines. Customised over ==fifty Crystal Reports== to match exactly what each office wanted on paper, travelled to client sites for on-premise deployments and support, and learned early the discipline of shipping software other people depend on."
+      template: "default"

@@ -52,7 +52,7 @@ const REQUIRED_FIELDS = {
   publications: ["title", "venue"],
   research: ["title", "description"],
   "engineering-oss": ["title", "description"],
-  experience: ["role", "org"],
+  experience: ["role"],
   skills: ["category", "items"],
   other: ["text"],
   certificates: ["title", "issuer"],
@@ -141,8 +141,19 @@ function validate() {
 
     const requiredFields = REQUIRED_FIELDS[section.id] || [];
 
-    entries.forEach((entry, idx) => {
-      const label = `${section.content_file} entry #${idx + 1}`;
+    // For org-rooted experience entries, validate each role
+    let toValidate = entries;
+    if (section.id === "experience" && entries.length > 0 && entries[0].roles) {
+      toValidate = [];
+      entries.forEach((org, oi) => {
+        (org.roles || []).forEach((role, ri) => {
+          toValidate.push({ ...role, _label: `${section.content_file} org #${oi + 1} role #${ri + 1}` });
+        });
+      });
+    }
+
+    toValidate.forEach((entry, idx) => {
+      const label = entry._label || `${section.content_file} entry #${idx + 1}`;
 
       for (const field of requiredFields) {
         if (entry[field] === undefined || entry[field] === null || entry[field] === "") {
