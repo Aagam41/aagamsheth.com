@@ -8,7 +8,7 @@
       {{#unless location}}{{#if org_url}}<span class="exp-links-group"><a href="{{org_url}}" class="entry-link" target="_blank" rel="noopener">[website]</a></span>{{/if}}{{/unless}}
     </div>
     {{/if}}
-    <div class="exp-role-line">{{role}} <span class="exp-dates">{{dates_label}}</span>
+    <div class="exp-role-line"><span class="exp-role">{{role}}</span> <span class="exp-dates">{{dates_label}}</span>
       {{#if links}}<span class="exp-links">{{#each links}}<a href="{{this.url}}" class="entry-link" target="_blank" rel="noopener">[{{this.label}}]</a>{{/each}}</span>{{/if}}
     </div>
     {{#if context}}<div class="exp-context">{{context}}</div>{{/if}}

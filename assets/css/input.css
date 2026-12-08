@@ -651,6 +651,9 @@
       flex-basis: 100%;
       margin-top: 0.25rem;
     }
+    .exp-dates {
+      flex-basis: 100%;
+    }
   }
   .exp-company {
     @apply font-semibold text-base;
@@ -665,7 +668,7 @@
     @apply flex-1 min-w-0;
   }
   .exp-role-line {
-    @apply font-semibold flex items-center gap-2.5 min-[700px]:pl-12;
+    @apply font-semibold flex items-center flex-wrap gap-2.5 min-[700px]:pl-12;
   }
   /* chips sit directly after text; spacing handled by gap */
   .exp-dates {
