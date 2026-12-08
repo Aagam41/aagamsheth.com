@@ -37,7 +37,7 @@ function latexEscape(str) {
   if (str == null) return "";
   return String(str)
     .replace(/·/g, " - ")
-    .replace(/—/g, "--")
+    .replace(/—/g, "---")
     .replace(/\\/g, "\\textbackslash{}")
     .replace(/&/g, "\\&")
     .replace(/%/g, "\\%")

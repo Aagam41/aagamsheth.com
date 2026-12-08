@@ -40,10 +40,7 @@
   <!-- Cookie consent banner (production only) -->
   <div class="cookie-banner" id="cookie-banner" style="display:none;">
     <p class="cookie-banner-text">This site uses cookies (Google Analytics) to understand how visitors use it.</p>
-    <div class="cookie-banner-actions">
-      <span class="cookie-timer" id="cookie-timer"></span>
-      <button class="cookie-dismiss" id="cookie-dismiss" aria-label="Dismiss">&times;</button>
-    </div>
+    <span class="cookie-timer" id="cookie-timer"></span>
   </div>
 
   <nav class="site-nav" id="site-nav" aria-label="Site navigation">
@@ -149,29 +146,27 @@
         var dismissed = localStorage.getItem("cookie_notice_dismissed");
         if (!dismissed && banner) {
           banner.style.display = "flex";
-          var remaining = 20;
+          var remaining = 10;
           if (timerEl) timerEl.textContent = "auto dismissing in " + remaining + "s";
-          var interval = setInterval(function() {
-            remaining--;
-            if (timerEl) timerEl.textContent = "auto dismissing in " + remaining + "s";
-            if (remaining <= 0) {
-              clearInterval(interval);
-              dismissBanner();
-            }
-          }, 1000);
-          var dismissBtn = document.getElementById("cookie-dismiss");
-          if (dismissBtn) {
-            dismissBtn.addEventListener("click", function() {
-              clearInterval(interval);
-              dismissBanner();
-            });
-          }
           function dismissBanner() {
+            clearInterval(interval);
             localStorage.setItem("cookie_notice_dismissed", "1");
             if (banner) {
               banner.classList.add("dismissing");
               setTimeout(function() { banner.style.display = "none"; }, 300);
             }
+          }
+          var interval = setInterval(function() {
+            remaining--;
+            if (timerEl) timerEl.textContent = "auto dismissing in " + remaining + "s";
+            if (remaining <= 0) {
+              dismissBanner();
+            }
+          }, 1000);
+          if (banner) {
+            banner.addEventListener("click", function() {
+              dismissBanner();
+            });
           }
         }
       })();
