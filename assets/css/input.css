@@ -442,6 +442,15 @@
   .edu-detail {
     @apply text-neutral-500 text-sm block;
   }
+  .edu-detail-row {
+    @apply flex items-center gap-2;
+  }
+  .edu-sep {
+    @apply text-neutral-400;
+  }
+  .edu-grade {
+    @apply font-bold text-black;
+  }
   .edu-courses {
     @apply text-neutral-500 text-sm block mt-0.5;
   }
