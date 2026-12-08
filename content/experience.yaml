@@ -22,7 +22,7 @@
   context: "Technology strategy & delivery leadership"
   logo: "assets/img/logo-tirth-infotech.png"
   description:
-    - Own the technical direction of every Tirth Infotech engagement end to end.
+    - "Own the **technical direction** of every Tirth Infotech engagement end to end."
     - From bid-stage architecture and estimation through security reviews, deployment sign-off, and post-launch support.
     - Choose stacks per project constraint rather than fashion.
     - "Hands-on across the whole stack: I design, build, and ship the systems myself."
@@ -38,16 +38,16 @@
   logo: "assets/img/logo-tirth-infotech.png"
   description:
     - Deployed the platform at the ==Gujarat State Data Centre (GSDC)== using both shared and dedicated server infrastructure.
-    - Configured a **three-server DMZ architecture**, with dedicated servers for the *web application, PostgreSQL, and MongoDB*.
-    - Successfully **passed two security audits** conducted by a **CERT-In empanelled company** for deployment on GSDC infrastructure.
-    - Developed **RESTful APIs** using **Django** and **Django REST Framework (DRF)** to store and retrieve archival documents.
-    - Integrated a **React.js frontend** for efficient and smooth interactive client elements.
-    - Scripted complex **SQL queries, procedures, views, functions, and dynamic data models** for querying PostgreSQL.
-    - Initialized a **Gujarati dictionary** for *full-text search capabilities* using PostgreSQL **TsVector lexemes**.
+    - "Configured a **three-server DMZ architecture**, with dedicated servers for the *web application, PostgreSQL, and MongoDB*."
+    - "Successfully **passed two security audits** conducted by a **CERT-In empanelled company** for deployment on GSDC infrastructure."
+    - "Developed **RESTful APIs** using **Django** and **Django REST Framework (DRF)** to store and retrieve archival documents."
+    - "Integrated a **React.js frontend** for efficient and smooth interactive client elements."
+    - "Scripted complex **SQL queries, procedures, views, functions, and dynamic data models** for querying PostgreSQL."
+    - "Initialized a **Gujarati dictionary** for *full-text search capabilities* using PostgreSQL **TsVector lexemes**."
     - Site can cater to any sort of metadata and dynamically create admin pages and views.
-    - Developed an API endpoint supporting **HTTP Ranged Requests (RFC 7233)** for efficient large-document downloads.
-    - Optimized performance through **hash-table-based caching** of frequently accessed client and server functions.
-    - Implemented a **dynamically generated, segregated search panel** supporting complex search conditions based on available metadata.
+    - "Developed an API endpoint supporting **HTTP Ranged Requests (RFC 7233)** for efficient large-document downloads."
+    - "Optimized performance through **hash-table-based caching** of frequently accessed client and server functions."
+    - "Implemented a **dynamically generated, segregated search panel** supporting complex search conditions based on available metadata."
   template: "default"
 
 - date: "2024-07-01"
@@ -77,11 +77,11 @@
   context: "Document Retrieval Portal — GSHSEB"
   logo: "assets/img/logo-tirth-infotech.png"
   description:
-    - Shipped in weeks, not months.
+    - "Shipped in **weeks, not months**."
     - A Karobari document retrieval portal for GSHSEB.
-    - Built on a static-generation model chosen after analysing how often the client's metadata actually changed (rarely).
-    - Static pages plus an AJAX search-suggestion panel beat a heavier dynamic stack on cost, speed, and reliability.
-    - Deployed solo-instance on AWS LightSail with Django and PostgreSQL.
+    - "Built on a **static-generation model** chosen after analysing how often the client's metadata actually changed (rarely)."
+    - "Static pages plus an **AJAX search-suggestion panel** beat a heavier dynamic stack on cost, speed, and reliability."
+    - "Deployed **solo-instance** on AWS LightSail with Django and PostgreSQL."
   template: "default"
 
 - date: "2022-03-01"
@@ -95,10 +95,10 @@
     - Recruitment exams attract objections by the thousand. This platform is where candidates file them and boards resolve them.
     - Developed the Django + MS SQL Server system deployed on AWS behind Apache Httpd and mod_wsgi.
     - Profiling showed a cryptographic hash burning CPU on every request.
-    - Replaced it with a custom XOR integrity check. Roughly 70% CPU saved across all eight cores.
-    - Headroom for about 5,000 requests per minute on a single instance.
-    - Hot queries moved to Transact-SQL stored procedures.
-    - Django hardened for thread safety under Apache MPM Prefork (10 processes x 100 threads).
+    - "Replaced it with a custom **XOR integrity check**. Roughly **70% CPU saved** across all eight cores."
+    - "Headroom for about **5,000 requests per minute** on a single instance."
+    - "Hot queries moved to **Transact-SQL stored procedures**."
+    - "Django hardened for thread safety under **Apache MPM Prefork** (10 processes x 100 threads)."
     - Still maintain the system today.
   links:
     - label: "website"
@@ -115,10 +115,10 @@
   description:
     - Custom stock management and tracking for GSHSEB.
     - Covers purchase orders, sales orders, and internal and external transport movements across warehouses.
-    - Designed an ACID-compliant schema that kept accounting modules consistent.
-    - Built more than ten reports shaped around how each office actually works.
-    - Gave administrators spreadsheet bulk-upload plus user management.
-    - Django + PostgreSQL on AWS LightSail behind Apache.
+    - "Designed an **ACID-compliant schema** that kept accounting modules consistent."
+    - "Built **more than ten reports** shaped around how each office actually works."
+    - "Gave administrators **spreadsheet bulk-upload** plus user management."
+    - "**Django + PostgreSQL** on AWS LightSail behind Apache."
   links:
     - label: "website"
       url: "https://gseb.safevaults.in/"
