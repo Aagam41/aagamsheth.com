@@ -44,19 +44,22 @@
   /* ---------- Cookie consent banner ---------- */
   .cookie-banner {
     position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
+    bottom: 1rem;
+    left: 50%;
+    transform: translateX(-50%);
     z-index: 60;
     display: none;
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
     padding: 0.75rem 1.25rem;
-    background: rgba(255, 255, 255, 0.92);
+    width: fit-content;
+    max-width: 90vw;
+    border-radius: 1em;
+    background: rgba(255, 255, 255, 0.4);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
-    border-top: 1px solid rgba(0, 0, 0, 0.08);
+    box-shadow: 0 1px 8px rgba(0, 0, 0, 0.14);
     font-size: 0.8125rem;
     line-height: 1.4;
   }
@@ -81,12 +84,14 @@
     color: #1a1a1a;
   }
   .cookie-btn--ok {
-    background: #1772d0;
-    color: #fff;
-    border-color: #1772d0;
+    background: none;
+    color: #1772d0;
+    border: none;
+    padding: 0.3rem 0.5rem;
+    text-decoration: underline;
   }
   .cookie-btn--ok:hover {
-    background: #125a96;
+    color: #125a96;
   }
   @media (max-width: 600px) {
     .cookie-banner {
