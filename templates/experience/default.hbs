@@ -11,6 +11,6 @@
       {{#if links}}<span class="exp-links">{{#each links}}<a href="{{this.url}}" class="entry-link" target="_blank" rel="noopener">[{{this.label}}]</a>{{/each}}</span>{{/if}}
     </div>
     {{#if context}}<div class="exp-context">{{context}}</div>{{/if}}
-    {{#if description}}<div class="exp-description">{{description}}</div>{{/if}}
+    {{#if description}}<div class="exp-description">{{{descriptionHtml}}}</div>{{/if}}
   </div>
 </div>

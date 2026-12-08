@@ -117,8 +117,31 @@ function escapeHtml(str) {
 
 function mdToHtml(str) {
   if (!str) return "";
-  // Extract markdown links first (before escaping), replacing them with
-  // placeholders, so the raw URL/label text doesn't get HTML-escaped twice.
+  const lines = String(str).split(/\n/);
+  const blocks = [];
+  let listItems = [];
+  function flushList() {
+    if (listItems.length) {
+      blocks.push("<ul class=\"exp-bullets\">" + listItems.join("") + "</ul>");
+      listItems = [];
+    }
+  }
+  for (const rawLine of lines) {
+    const line = rawLine.trim();
+    if (!line) { flushList(); continue; }
+    const m = line.match(/^[-*]\s+(.+)$/);
+    if (m) {
+      listItems.push(`<li>${inlineMd(m[1])}</li>`);
+    } else {
+      flushList();
+      blocks.push(`<p class="exp-para">${inlineMd(line)}</p>`);
+    }
+  }
+  flushList();
+  return blocks.join("");
+}
+
+function inlineMd(str) {
   const linkStash = [];
   let working = String(str).replace(/\[([^\]]+)\]\(([^)]+)\)/g, (m, label, url) => {
     const token = `\u0000LINK${linkStash.length}\u0000`;
@@ -127,15 +150,11 @@ function mdToHtml(str) {
     );
     return token;
   });
-
   let out = escapeHtml(working);
-
-  // restore stashed links (already-escaped-safe HTML)
   out = out.replace(/\u0000LINK(\d+)\u0000/g, (m, idx) => linkStash[Number(idx)]);
-
-  // bold: **text**
+  out = out.replace(/==([^=]+)==/g, "<strong class=\"highlight\">$1</strong>");
   out = out.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
-  // italics: *text*
+  out = out.replace(/__([^_]+)__/g, "<u>$1</u>");
   out = out.replace(/\*([^*]+)\*/g, "<em>$1</em>");
   return out;
 }
