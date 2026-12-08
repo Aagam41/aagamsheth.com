@@ -83,20 +83,16 @@
     background: #fff;
     color: #1a1a1a;
   }
-  .cookie-btn--ok {
-    background: none;
-    color: #1772d0;
-    border: none;
-    padding: 0.3rem 0.5rem;
-    text-decoration: underline;
-  }
-  .cookie-btn--ok:hover {
-    color: #125a96;
-  }
   .cookie-timer {
     font-size: 0.75rem;
-    color: #666;
+    color: #1772d0;
     white-space: nowrap;
+    cursor: pointer;
+    text-decoration: underline;
+    padding: 0.3rem 0.5rem;
+  }
+  .cookie-timer:hover {
+    color: #125a96;
   }
   @media (max-width: 600px) {
     .cookie-banner {
