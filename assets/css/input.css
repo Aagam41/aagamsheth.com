@@ -649,20 +649,20 @@
   @media (max-width: 600px) {
     .exp-meta-group {
       flex-basis: 100%;
-      margin-top: 0.25rem;
+      margin-top: 0;
     }
     .exp-role {
       flex-basis: 100%;
     }
     .exp-item {
       margin-top: 0;
-      margin-bottom: 0.5rem;
-    }
-    .exp-company-line {
       margin-bottom: 0.25rem;
     }
+    .exp-company-line {
+      margin-bottom: 0.125rem;
+    }
     .exp-role-line {
-      gap: 0.25rem;
+      gap: 0;
     }
   }
   .exp-company {
