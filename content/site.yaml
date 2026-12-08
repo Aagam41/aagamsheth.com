@@ -36,7 +36,7 @@ header:
     - label: "LinkedIn"
       url: "https://www.linkedin.com/in/aagamsheth"
     - label: "LeetCode"
-      url: "tps://lhteetcode.com/u/Aagam41/"
+      url: "https://leetcode.com/u/Aagam41/"
     - label: "Kaggle"
       url: "https://www.kaggle.com/aagamsheth"
 
@@ -121,6 +121,7 @@ sections:
 
   - id: certificates
     title: "Certificates"
+    cv: false
     enabled: true
     content_file: "content/certificates.yaml"
     template_dir: "templates/certificates"

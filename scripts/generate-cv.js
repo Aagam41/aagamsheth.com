@@ -108,14 +108,12 @@ function prepEntry(entry) {
 Handlebars.registerHelper("tex", (s) => new Handlebars.SafeString(latexEscape(s)));
 Handlebars.registerHelper("texBold", (s) => new Handlebars.SafeString(texBold(s)));
 Handlebars.registerHelper("eq", (a, b) => a === b);
-Handlebars.registerHelper("linkChip", function (url, label) {
-  const u = latexEscape(url);
-  const l = latexEscape(label);
-  return new Handlebars.SafeString(`\\href{${u}}{\\textcolor{blue}{[${l}]}}`);
-});
-Handlebars.registerHelper("orgLink", function (url) {
-  const u = latexEscape(url);
-  return new Handlebars.SafeString(`\\href{${u}}{\\textcolor{blue}{[website]}}`);
+Handlebars.registerHelper("cleanURL", function (url) {
+  const cleaned = String(url)
+      .replace(/^https?:\/\//, "")
+      .replace(/^www\./, "");
+
+  return new Handlebars.SafeString(cleaned);
 });
 
 // Map site section id -> CV block type

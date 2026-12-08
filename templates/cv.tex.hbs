@@ -69,12 +69,12 @@
     {{tex header.phone}} $|$ {{tex header.email}} \par
     {\footnotesize
         \href{ {{~tex site.url~}} }{\underline{ {{~tex site.url~}} }} $|$
-        {{#each header.links~}}
-            \href{ {{~tex this.url~}} }{\underline{ {{~tex this.label~}} }}{{#unless @last}} $|$ {{/unless}}
-        {{~/each~}}
+        {{#each header.links}}
+        \href{ {{~tex this.url~}} }{\underline{ {{~tex (cleanURL this.url)~}} }}{{#unless @last}} $|$ {{/unless}}
+        {{/each}}
     } \par
 
-    \vspace{4pt}
+    \vspace{5pt}
     \textnormal{ {{tex site.meta_description}} }
 \end{center}
 
