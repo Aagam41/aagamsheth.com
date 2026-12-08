@@ -643,14 +643,11 @@
   .exp-company-group {
     @apply inline-flex items-center gap-1;
   }
-  .exp-location-group {
-    @apply inline-flex items-center;
-  }
-  .exp-links-group {
-    @apply inline-flex items-center;
+  .exp-meta-group {
+    @apply inline-flex items-center gap-2;
   }
   @media (max-width: 600px) {
-    .exp-location-group {
+    .exp-meta-group {
       flex-basis: 100%;
       margin-top: 0.25rem;
     }
