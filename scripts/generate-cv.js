@@ -115,10 +115,9 @@ function prepEntry(entry) {
   if (entry.org) prepped.orgTex = latexEscape(entry.org);
   if (entry.role) prepped.roleTex = latexEscape(entry.role);
   if (entry.issuer) prepped.issuerTex = latexEscape(entry.issuer);
-  if (entry.venue) prepped.venueTex = latexEscape(entry.venue);
+  if (entry.org) prepped.orgTex = latexEscape(entry.org);
   if (entry.category) prepped.categoryTex = latexEscape(entry.category);
-  if (entry.dates) prepped.datesTex = latexEscape(entry.dates);
-  if (entry.dates_label) prepped.datesLabelTex = latexEscape(entry.dates_label);
+  if (entry.date_label) prepped.dateLabelTex = latexEscape(entry.date_label);
   if (entry.tagline) prepped.taglineTex = texBold(entry.tagline);
   return prepped;
 }
@@ -174,25 +173,16 @@ function generate() {
     let entries = readYaml(sec.content_file);
     entries = filterCvFalse(entries);
     if (!Array.isArray(entries)) return null;
-    // Flatten org-rooted experience entries (org -> roles[]) into flat role entries
+    // For org-rooted experience entries, prep each role (not the org)
     if (entries.length > 0 && entries[0].roles) {
-      const flat = [];
-      for (const org of entries) {
-        for (const role of (org.roles || [])) {
-          flat.push({ ...role, org: org.org, org_url: org.org_url, logo: org.logo, location: org.location });
-        }
-      }
-      entries = flat;
+      entries = entries.map((org) => ({
+        ...org,
+        roles: (org.roles || []).map((role) => prepEntry({ ...role, org: org.org, org_url: org.org_url, logo: org.logo, location: org.location })),
+      }));
+    } else {
+      entries = entries.map(prepEntry);
     }
     entries = entries.filter((e) => e.cv !== false);
-    // Group consecutive entries sharing an org (companyHeader flag)
-    let prevOrg = null;
-    entries = entries.map((entry) => {
-      const prepped = prepEntry(entry);
-      prepped.companyHeader = !!prepped.org && prepped.org !== prevOrg;
-      prevOrg = prepped.org || prevOrg;
-      return prepped;
-    });
     return { id: sec.id, title: sec.title, entries };
   }
 

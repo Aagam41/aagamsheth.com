@@ -49,7 +49,7 @@ function checkLocalPath(relPath, context) {
 const REQUIRED_FIELDS = {
   news: ["text"],
   education: ["dates", "institution", "degree"],
-  publications: ["title", "venue"],
+  publications: ["title", "org"],
   research: ["title", "description"],
   "engineering-oss": ["title", "description"],
   experience: ["role"],
