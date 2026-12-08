@@ -11,8 +11,44 @@
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap" /></noscript>
   <style>{{{css}}}</style>
   <link rel="icon" href="data:,">
+  <!-- Google Tag Manager (production only) -->
+  <script>
+    if (location.hostname !== "localhost" && location.hostname !== "127.0.0.1") {
+      (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+      new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+      j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+      'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+      })(window,document,'script','dataLayer','GTM-592B9R27');
+    }
+  </script>
+  <!-- Google Analytics 4 (production only, loaded after consent) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    // Consent state: only load GA4 if user accepted
+    (function() {
+      var consent = localStorage.getItem("ga_consent");
+      if (consent === "accepted" && location.hostname !== "localhost" && location.hostname !== "127.0.0.1") {
+        var s = document.createElement("script");
+        s.async = true;
+        s.src = "https://www.googletagmanager.com/gtag/js?id=G-BH5JSTZ4GZ";
+        document.head.appendChild(s);
+        gtag("js", new Date());
+        gtag("config", "G-BH5JSTZ4GZ", { anonymize_ip: true });
+      }
+    })();
+  </script>
 </head>
 <body id="top">
+
+  <!-- Cookie consent banner (production only) -->
+  <div class="cookie-banner" id="cookie-banner" style="display:none;">
+    <p class="cookie-banner-text">This site uses cookies (Google Analytics) to understand how visitors use it. No personal data is sold.</p>
+    <div class="cookie-banner-actions">
+      <button class="cookie-btn cookie-btn--accept" id="cookie-accept">Accept</button>
+      <button class="cookie-btn cookie-btn--decline" id="cookie-decline">Decline</button>
+    </div>
+  </div>
 
   <nav class="site-nav" id="site-nav" aria-label="Site navigation">
     <div class="site-nav-bar">
@@ -109,6 +145,51 @@
           navigator.serviceWorker.register("/assets/sw.js").catch(function () {});
         });
       }
+
+      // Cookie consent banner + GA4 loader
+      (function() {
+        var banner = document.getElementById("cookie-banner");
+        var consent = localStorage.getItem("ga_consent");
+        var isProd = location.hostname !== "localhost" && location.hostname !== "127.0.0.1";
+        if (!consent && isProd && banner) {
+          banner.style.display = "flex";
+        }
+        var acceptBtn = document.getElementById("cookie-accept");
+        var declineBtn = document.getElementById("cookie-decline");
+        if (acceptBtn) {
+          acceptBtn.addEventListener("click", function() {
+            localStorage.setItem("ga_consent", "accepted");
+            if (banner) banner.style.display = "none";
+            // Load GA4
+            var s = document.createElement("script");
+            s.async = true;
+            s.src = "https://www.googletagmanager.com/gtag/js?id=G-BH5JSTZ4GZ";
+            document.head.appendChild(s);
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag("js", new Date());
+            gtag("config", "G-BH5JSTZ4GZ", { anonymize_ip: true });
+          });
+        }
+        if (declineBtn) {
+          declineBtn.addEventListener("click", function() {
+            localStorage.setItem("ga_consent", "declined");
+            if (banner) banner.style.display = "none";
+          });
+        }
+      })();
+
+      // Outbound click tracking (GA4)
+      document.addEventListener("click", function(e) {
+        var link = e.target.closest("a");
+        if (!link) return;
+        var url = link.getAttribute("href") || "";
+        if (url && (url.startsWith("http") || url.startsWith("assets/"))) {
+          if (typeof gtag === "function") {
+            gtag("event", "click", { link_url: url, link_text: (link.textContent || "").trim().slice(0, 50) });
+          }
+        }
+      });
       var nav = document.getElementById("site-nav");
       var toggle = document.getElementById("nav-toggle");
       var navLinks = document.getElementById("nav-links");
